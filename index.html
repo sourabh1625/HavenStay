@@ -1,0 +1,2392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayTrust India — Creative Editorial Rental Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "light-surface": "#FAF8F4",
+            "light-surface-container-lowest": "#FFFFFF",
+            "light-surface-container-low": "#F3F0EA",
+            "light-surface-container": "#EAE5DC",
+            "light-primary": "#0F1F2E",
+            "light-primary-container": "#1C344C",
+            "light-on-primary": "#FFFFFF",
+            "light-on-primary-container": "#D8E4F0",
+            "light-secondary": "#0B7A69",
+            "light-secondary-container": "#D6F2EC",
+            "light-on-secondary": "#FFFFFF",
+            "light-on-secondary-container": "#064A3F",
+            "light-tertiary": "#B84A27",
+            "light-tertiary-container": "#FDECE6",
+            "light-on-tertiary-container": "#6B2611",
+            "light-error": "#BA1A1A",
+            "light-error-container": "#FFDAD6",
+            "light-on-error": "#FFFFFF",
+            "light-on-error-container": "#410002",
+            "light-on-surface": "#141D26",
+            "light-on-surface-variant": "#525E6B",
+            "light-outline-variant": "#DFD9CE"
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            headline: ['"Fraunces"', 'Georgia', 'serif'],
+            title: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            label: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          fontSize: {
+            "display-lg": ["3rem", { lineHeight: "1.1", letterSpacing: "-0.025em", fontWeight: "700" }],
+            "display-lg-mobile": ["2.125rem", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg-mobile": ["1.5rem", { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-md": ["1.5rem", { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.3", fontWeight: "700" }],
+            "title-lg": ["1.125rem", { lineHeight: "1.35", fontWeight: "700" }],
+            "title-md": ["1rem", { lineHeight: "1.4", fontWeight: "600" }],
+            "body-lg": ["1.0625rem", { lineHeight: "1.6", fontWeight: "400" }],
+            "body-md": ["0.9375rem", { lineHeight: "1.55", fontWeight: "400" }],
+            "body-sm": ["0.8125rem", { lineHeight: "1.5", fontWeight: "400" }],
+            "label-lg": ["0.875rem", { lineHeight: "1.25", fontWeight: "600" }],
+            "label-md": ["0.8125rem", { lineHeight: "1.25", fontWeight: "600" }],
+            "label-sm": ["0.75rem", { lineHeight: "1.2", fontWeight: "600" }],
+            "mono-md": ["0.875rem", { lineHeight: "1.4", fontWeight: "500" }]
+          },
+          borderRadius: {
+            DEFAULT: "0.625rem",
+            sm: "0.375rem",
+            md: "0.625rem",
+            lg: "0.875rem",
+            xl: "1.25rem",
+            "2xl": "1.5rem",
+            full: "9999px"
+          },
+          transitionDuration: {
+            "state-change": "180ms",
+            "surface-enter": "320ms"
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MAIN WEBSITE HEADER (Editorial Glass Bar) -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-18 py-3 flex items-center justify-between gap-4">
+        <!-- Editable Brand Name & Logo Placeholder -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="navigateTo(&#39;home&#39;)" class="flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-DEFAULT">
+            <span class="w-10 h-10 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+            </span>
+            <span class="flex flex-col">
+              <span id="brand-name-display" class="font-headline text-title-lg text-light-primary leading-tight">StayTrust India</span>
+              <span class="font-label text-label-sm text-light-secondary tracking-wide uppercase">Verified Rentals</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Desktop Pill Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1 bg-light-surface-container-low/80 border border-light-outline-variant rounded-full px-2 py-1">
+          <button type="button" onclick="navigateTo(&#39;home&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">Home</button>
+          <button type="button" onclick="navigateTo(&#39;explore&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">Explore Properties</button>
+          <button type="button" onclick="quickCategoryFilter(&#39;PG &amp; Hostels&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">PG &amp; Hostels</button>
+          <button type="button" onclick="quickCategoryFilter(&#39;Rooms&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">Rooms</button>
+          <button type="button" onclick="quickCategoryFilter(&#39;Flats&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">Flats</button>
+          <button type="button" onclick="navigateTo(&#39;about&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">About Us</button>
+          <button type="button" onclick="navigateTo(&#39;contact&#39;)" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full font-label text-label-md text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">Contact Us</button>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="toggleFavouritesView()" aria-label="Saved properties" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-tertiary">favorite</span>
+            <span id="fav-count-badge" class="font-label text-label-md tabular-nums">0</span>
+          </button>
+
+          <button id="header-login-btn" type="button" onclick="openLoginModal()" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">login</span>
+            <span id="header-login-label" class="font-label text-label-md">Login</span>
+          </button>
+
+          <button id="header-add-property-btn" type="button" onclick="openOwnerAccessScreen()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary hover:opacity-95 shadow-sm transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_home_work</span>
+            <span class="font-label text-label-md whitespace-nowrap">ADD YOUR PROPERTY</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACTIVE ROLE BANNER (Shown only when logged in as Owner or Admin) -->
+    <div id="role-session-banner" class="hidden bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-secondary-container">admin_panel_settings</span>
+          <span id="role-session-text" class="font-label text-label-lg">Signed in</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchSpaView(&#39;public&#39;)" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:opacity-90">Public Marketplace</button>
+          <button id="role-dashboard-btn" type="button" onclick="openRoleDashboard()" class="px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-90">Open Dashboard</button>
+          <button type="button" onclick="logoutSession()" class="px-3 py-1 rounded-full border border-light-on-primary/30 text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Sign Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: PUBLIC MARKETPLACE SPA (DEFAULT)                  -->
+    <!-- ========================================================= -->
+    <main id="view-public" class="flex-1 flex flex-col">
+
+      <!-- 4. EDITORIAL SPLIT HERO SECTION + FLOATING SEARCH DOCK -->
+      <section id="section-home" class="relative bg-light-surface border-b border-light-outline-variant pt-10 pb-14 lg:pt-14 lg:pb-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-10">
+
+          <!-- Asymmetric 12-Column Editorial Hero -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left Editorial Copy + Metrics -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-5">
+              <span role="status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/20">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                <span class="font-label text-label-md">Trust Before Listing. Safety Before Renting.</span>
+              </span>
+
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary text-balance">
+                Find Your Perfect Space, <span class="text-light-secondary italic font-semibold">Your Perfect Place!</span>
+              </h1>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
+                Discover verified PGs, hostels, rooms and flats across India that match your budget and lifestyle. No customer registration required to browse.
+              </p>
+
+              <!-- Quick Editorial Trust Strip -->
+              <div class="grid grid-cols-3 gap-4 pt-2 w-full max-w-lg">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-4 py-3">
+                  <div class="font-headline text-headline-md text-light-primary tabular-nums">355+</div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Verified Stays</div>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-4 py-3">
+                  <div class="font-headline text-headline-md text-light-secondary tabular-nums">36</div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant">States &amp; UTs</div>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-4 py-3">
+                  <div class="font-headline text-headline-md text-light-tertiary tabular-nums">0%</div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Tenant Brokerage</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Architectural Photo Collage -->
+            <div class="lg:col-span-5 grid grid-cols-12 gap-3 items-stretch">
+              <div class="col-span-7 relative rounded-2xl overflow-hidden border border-light-outline-variant shadow-md h-72 lg:h-80 bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg" alt="Modern furnished Indian family flat" class="w-full h-full object-cover" data-stitch-original-src="8dc86f3baecd614d===../../images/hero_family_flat.jpg">
+                <div class="absolute inset-x-0 bottom-0 p-3 flex items-end">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm">
+                    <span class="material-symbols-outlined text-body-sm text-light-secondary-container" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                    Admin Inspected Interiors
+                  </span>
+                </div>
+              </div>
+              <div class="col-span-5 flex flex-col gap-3">
+                <div class="rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm h-34 lg:h-38 flex-1 bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDad1j8xFqAg7srXljZw1p7-t1ykQr8DfsXTN9qXgmexEFTyKhuMngh28QteuwZ8QPUQn-k55rZmZCQE71uWPuF5N2x8nfJOS_WD6x7b677G2KNUXYwh7mDdhfUKcoyhMUbXoJEpRv5QnSlToovhRN0Rqd7pSKwmpWhkiriSLfTnpc1tjKXoC8x0X_CBkyqhED_S7ZhuWBvjCE3MoV8piy5qqaIEMHQm7Ubv_TaHg4eJZ0v0_Gi7-AtfA" alt="Safe airy Girls PG and Hostel room" class="w-full h-full object-cover" data-stitch-original-src="596c205253184fc0===../../images/hero_female_stay.jpg">
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm h-34 lg:h-38 flex-1 bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1" alt="Clean modern Boys PG and Hostel room" class="w-full h-full object-cover" data-stitch-original-src="2470bbd87bebfbd8===../../images/hero_male_stay.jpg">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Architectural Search Dock -->
+          <form onsubmit="handleHeroSearch(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-5 lg:p-6 shadow-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Accommodation For</span>
+                <select id="hero-for" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All (Male / Female / Family)</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Family">Family</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Select State</span>
+                <select id="hero-state" onchange="populateCitySelect(&#39;hero-state&#39;, &#39;hero-city&#39;)" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All States &amp; UTs</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Select City</span>
+                <select id="hero-city" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All Cities</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Property Category</span>
+                <select id="hero-category" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All Categories</option>
+                  <option value="Boys PG">Boys PG</option>
+                  <option value="Girls PG">Girls PG</option>
+                  <option value="Boys Hostel">Boys Hostel</option>
+                  <option value="Girls Hostel">Girls Hostel</option>
+                  <option value="Family Accommodation">Family Accommodation</option>
+                  <option value="Single Rooms">Single Rooms</option>
+                  <option value="Shared Rooms">Shared Rooms</option>
+                  <option value="1BHK Flats">1BHK Flats</option>
+                  <option value="2BHK Flats">2BHK Flats</option>
+                  <option value="3BHK Flats">3BHK Flats</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-2 lg:col-span-2">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Min Rent (₹)</span>
+                  <input id="hero-min-rent" type="number" min="0" step="500" placeholder="3000" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Max Rent (₹)</span>
+                  <input id="hero-max-rent" type="number" min="0" step="500" placeholder="35000" class="w-full px-3 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+              </div>
+
+              <button type="submit" class="lg:col-span-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shadow-sm">
+                <span class="material-symbols-outlined text-title-md">search</span>
+                <span class="font-label text-label-lg">Search Properties</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Accommodation For: Three Editorial Overlay Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- MALE CARD -->
+            <div role="button" tabindex="0" onclick="selectAccommodationFor(&#39;Male&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){selectAccommodationFor(&#39;Male&#39;)}" class="group relative bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-secondary transition-all duration-state-change cursor-pointer flex flex-col shadow-sm">
+              <div class="relative h-52 overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1" alt="Clean modern Boys PG and Hostel room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="2470bbd87bebfbd8===../../images/hero_male_stay.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-primary/70 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm">For Students &amp; Bachelors</span>
+                <span class="absolute bottom-3 left-4 font-headline text-headline-md text-light-on-primary">MALE</span>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Boys PG • Boys Hostel • Male Rooms • Male Shared Accommodation
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-secondary">Explore Male Stays</span>
+                  <span class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center group-hover:bg-light-secondary group-hover:text-light-on-secondary transition-colors">
+                    <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FEMALE CARD -->
+            <div role="button" tabindex="0" onclick="selectAccommodationFor(&#39;Female&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){selectAccommodationFor(&#39;Female&#39;)}" class="group relative bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-secondary transition-all duration-state-change cursor-pointer flex flex-col shadow-sm">
+              <div class="relative h-52 overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDad1j8xFqAg7srXljZw1p7-t1ykQr8DfsXTN9qXgmexEFTyKhuMngh28QteuwZ8QPUQn-k55rZmZCQE71uWPuF5N2x8nfJOS_WD6x7b677G2KNUXYwh7mDdhfUKcoyhMUbXoJEpRv5QnSlToovhRN0Rqd7pSKwmpWhkiriSLfTnpc1tjKXoC8x0X_CBkyqhED_S7ZhuWBvjCE3MoV8piy5qqaIEMHQm7Ubv_TaHg4eJZ0v0_Gi7-AtfA" alt="Safe airy Girls PG and Hostel room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="596c205253184fc0===../../images/hero_female_stay.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-primary/70 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm">Biometric &amp; Safe Stays</span>
+                <span class="absolute bottom-3 left-4 font-headline text-headline-md text-light-on-primary">FEMALE</span>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Girls PG • Girls Hostel • Female Rooms • Female Shared Accommodation
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-secondary">Explore Female Stays</span>
+                  <span class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center group-hover:bg-light-secondary group-hover:text-light-on-secondary transition-colors">
+                    <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAMILY CARD -->
+            <div role="button" tabindex="0" onclick="selectAccommodationFor(&#39;Family&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){selectAccommodationFor(&#39;Family&#39;)}" class="group relative bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-secondary transition-all duration-state-change cursor-pointer flex flex-col shadow-sm">
+              <div class="relative h-52 overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg" alt="Modern furnished Indian family flat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="8dc86f3baecd614d===../../images/hero_family_flat.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-primary/70 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm">1BHK, 2BHK &amp; 3BHK Homes</span>
+                <span class="absolute bottom-3 left-4 font-headline text-headline-md text-light-on-primary">FAMILY</span>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Family Flats • Family Rooms • Family Accommodation
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-secondary">Explore Family Stays</span>
+                  <span class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center group-hover:bg-light-secondary group-hover:text-light-on-secondary transition-colors">
+                    <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. PROPERTY CATEGORY SECTION -->
+      <section id="section-categories" class="py-12 lg:py-16 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary">Curated Spaces</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary mt-1">
+                Browse by Property Category
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                Select a category to view Admin-approved, available properties across India.
+              </p>
+            </div>
+          </div>
+          <div id="category-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch"></div>
+        </div>
+      </section>
+
+      <!-- 7. EXPLORE PROPERTIES SECTION -->
+      <section id="section-explore" class="py-12 lg:py-16 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">
+                  Explore Verified Properties
+                </h2>
+                <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+                  Demo Data • Sample Listings
+                </span>
+              </div>
+              <p id="results-summary-text" class="font-body text-body-md text-light-on-surface-variant mt-1">
+                Showing verified, Admin-approved accommodations.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="flex items-center gap-2">
+                <span class="font-label text-label-md text-light-on-surface">Sort by:</span>
+                <select id="filter-sort" onchange="applyFilters()" class="px-3 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary">
+                  <option value="recent">Recently Added</option>
+                  <option value="updated">Recently Updated</option>
+                  <option value="rent_asc">Rent: Low to High</option>
+                  <option value="rent_desc">Rent: High to Low</option>
+                </select>
+              </label>
+              <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Property Cards Grid -->
+          <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+        </div>
+      </section>
+
+      <!-- 11. THE MOST IMPORTANT FEATURE: TRUST AND PROPERTY VERIFICATION SYSTEM (Dark Architectural Contrast Section) -->
+      <section id="section-verification" class="py-14 lg:py-18 bg-light-primary text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-10">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-light-secondary text-light-on-secondary mb-3">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield_lock</span>
+              <span class="font-label text-label-md">Anti-Scam Guarantee</span>
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary">
+              Verified Properties. Greater Trust. Safer Rentals.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-primary-container mt-2 text-pretty">
+              Property owners cannot directly publish listings on our platform. Every listing must pass Admin verification and approval to prevent fake photos, fraudulent owners, and advance-payment scams.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Physical Verification Card + Visual Illustration -->
+            <div class="lg:col-span-7 bg-light-primary-container border border-light-on-primary/15 rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-center">
+              <div class="w-full md:w-56 shrink-0 rounded-xl overflow-hidden border border-light-on-primary/15 bg-light-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9vvl5RUvlTqTMNXM5Kt37-qH1JzHsapJG95vZASg2PtZLiMfXvVOpIxK8ul7W8gpFArbDXi6SqP4CnIUagnh_hcB7vFiqKGgekWf66mmW2aLoxGF5LZjpUt58i11ELSKk7Rjg_2zuYqks3KhtvcW8io_nnzmQ_Z5z8jxALZv5-yK7yN42KjpOxHHlFeU7fhMx5AJ37axmoUTudwRsm2AamzCALCrtY8BHG8r6sjgZTLy4pSKswxjPnsgR9fon1HJTavY8B7KC-XdUABFRtA" alt="Representative inspecting a rental property" class="w-full h-48 object-cover" data-stitch-original-src="7e2fdeebcbbabb8f===../../images/verification_inspection_illustration.jpg">
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-secondary-container">fact_check</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-primary">A. Physical Verification</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-primary-container">
+                  After membership activation, an authorized representative physically visits the property before approval:
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-sm text-light-on-primary">
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Visit actual building &amp; location</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Inspect room, hostel or flat</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Confirm owner or manager</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Verify exact property address</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Check property condition</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Confirm facilities &amp; amenities</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Compare claims vs. reality</li>
+                  <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check_circle</span>Record verification results</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Remote Verification Card -->
+            <div class="lg:col-span-5 bg-light-primary-container border border-light-on-primary/15 rounded-2xl p-6 flex flex-col gap-4 justify-center">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-light-secondary-container">video_camera_front</span>
+                <h3 class="font-headline text-headline-sm text-light-on-primary">B. Remote Verification</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-primary-container">
+                When an on-site visit is not possible, Admin conducts strict remote verification. The owner must privately submit:
+              </p>
+              <ul class="flex flex-col gap-3 text-body-md text-light-on-primary">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary-container mt-0.5">videocam</span>
+                  <span>Live walkthrough video of the actual property via WhatsApp</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary-container mt-0.5">apartment</span>
+                  <span>Building exterior &amp; street landmark photographs</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary-container mt-0.5">badge</span>
+                  <span>Owner identity &amp; complete property documentation</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PROPERTY OWNER ACQUISITION & 10. MEMBERSHIP PLANS -->
+      <section id="section-owners" class="py-12 lg:py-16 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-12">
+
+          <!-- Owner Acquisition Banner -->
+          <div class="bg-light-tertiary-container border border-light-tertiary/25 rounded-2xl p-6 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-2xl flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">For Property Owners</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">
+                Are You a PG, Hostel, Room or Flat Owner?
+              </h2>
+              <p class="font-body text-body-lg text-light-on-tertiary-container">
+                List your property with us and connect with students, professionals and families searching for accommodation. No public self-registration—contact Admin directly on WhatsApp to start verification.
+              </p>
+            </div>
+            <button type="button" onclick="openOwnerAccessScreen()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-light-secondary text-light-on-secondary hover:opacity-95 transition-opacity duration-state-change shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg">add_home_work</span>
+              <span class="font-label text-label-lg">ADD YOUR PROPERTY</span>
+            </button>
+          </div>
+
+          <!-- 10. MEMBERSHIP PLANS -->
+          <div class="flex flex-col gap-6">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">
+                Owner Membership Plans
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                Payments are handled manually by Admin after initial enquiry—no online payment gateway required.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+              <!-- Basic -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-label text-label-md text-light-secondary">Basic</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary tabular-nums">₹199</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ 1 Month</span>
+                  </div>
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant pt-3 border-t border-light-outline-variant">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>1 Verified Property Listing</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Admin Verification Badge</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Direct Tenant Enquiries</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20subscribe%20to%20the%20Basic%201%20Month%20(%E2%82%B9199)%20Owner%20Membership." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+                  Contact Admin
+                </a>
+              </article>
+
+              <!-- Standard -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-label text-label-md text-light-secondary">Standard</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary tabular-nums">₹299</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ 3 Months</span>
+                  </div>
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant pt-3 border-t border-light-outline-variant">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Up to 3 Verified Listings</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Priority Location Search</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Visit Request Management</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20subscribe%20to%20the%20Standard%203%20Months%20(%E2%82%B9299)%20Owner%20Membership." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+                  Contact Admin
+                </a>
+              </article>
+
+              <!-- Premium -->
+              <article class="bg-light-primary text-light-on-primary border-2 border-light-secondary rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-lg">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-secondary-container">Premium</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Popular</span>
+                  </div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary tabular-nums">₹599</span>
+                    <span class="font-body text-body-sm text-light-on-primary-container">/ 6 Months</span>
+                  </div>
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-primary-container pt-3 border-t border-light-on-primary/15">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check</span>Up to 8 Verified Listings</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check</span>Featured City Placement</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary-container">check</span>Dedicated Admin Support</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20subscribe%20to%20the%20Premium%206%20Months%20(%E2%82%B9599)%20Owner%20Membership." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-light-secondary text-light-on-secondary hover:opacity-95 font-label text-label-lg">
+                  Contact Admin
+                </a>
+              </article>
+
+              <!-- Lifetime -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-label text-label-md text-light-tertiary">Lifetime</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary tabular-nums">₹999</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ Lifetime</span>
+                  </div>
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant pt-3 border-t border-light-outline-variant">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Unlimited Verified Listings</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>No Renewal Fees Ever</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-light-secondary">check</span>Priority Physical Inspection</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20subscribe%20to%20the%20Lifetime%20(%E2%82%B9999)%20Owner%20Membership." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+                  Contact Admin
+                </a>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US & HOW IT WORKS -->
+      <section id="section-why-how" class="py-12 lg:py-16 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-12">
+
+          <!-- Why Choose Us -->
+          <div class="flex flex-col gap-6">
+            <div class="max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary">Platform Standards</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary mt-1">Why Choose Us?</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Built around strict Admin verification so every listing you see is genuine.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">verified_user</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Verified Property Owners</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">Every owner is personally vetted by Admin before receiving listing access.</p></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">fact_check</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Admin-Reviewed Listings</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">No property goes public without final Admin inspection and approval.</p></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">receipt_long</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Transparent Property Info</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">Clear rent, zero security charge, electricity, water, and house rules upfront.</p></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">apartment</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Multiple Stay Options</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">Boys &amp; Girls PGs, Hostels, Single/Shared Rooms, and 1–3BHK Family Flats.</p></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">travel_explore</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Easy Property Search</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">Search across all 36 States &amp; UTs by category, rent range, and accommodation type.</p></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-light-surface border border-light-outline-variant flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg">chat</span>
+                </span>
+                <div><h3 class="font-title text-title-md text-light-primary">Direct Owner Enquiry</h3><p class="font-body text-body-sm text-light-on-surface-variant mt-1">Zero brokerage or browsing fees—schedule visits directly with verified owners.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- How It Works -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div class="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-light-secondary">person_search</span>
+                <h3 class="font-headline text-headline-sm text-light-primary">How It Works — For Customers</h3>
+              </div>
+              <ol class="flex flex-col gap-2.5 text-body-md text-light-on-surface">
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">1</span><span>Select accommodation type (Male, Female, or Family).</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">2</span><span>Choose your State and City from the search bar.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">3</span><span>Explore available, Admin-approved properties.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">4</span><span>Check complete property details, rules, and charges.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">5</span><span>Contact owner and schedule a physical visit before paying.</span></li>
+              </ol>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-light-primary">real_estate_agent</span>
+                <h3 class="font-headline text-headline-sm text-light-primary">How It Works — For Property Owners</h3>
+              </div>
+              <ol class="flex flex-col gap-2.5 text-body-md text-light-on-surface">
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">1</span><span>Contact Admin via WhatsApp to initiate onboarding.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">2</span><span>Complete physical or remote property verification.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">3</span><span>Select a membership plan and confirm manual payment.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">4</span><span>Receive Admin-activated owner login credentials.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">5</span><span>Upload property details &amp; photos for final Admin approval.</span></li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SAFETY SECTION -->
+      <section id="section-safety" class="py-12 lg:py-14 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6">
+          <div class="bg-light-tertiary-container border border-light-tertiary/20 rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+            <div class="flex items-start gap-3.5">
+              <span class="material-symbols-outlined text-headline-lg text-light-tertiary shrink-0">gpp_maybe</span>
+              <div class="flex flex-col gap-2">
+                <h2 class="font-headline text-headline-md text-light-on-tertiary-container">Your Safety Comes First</h2>
+                <p class="font-body text-body-lg text-light-on-tertiary-container text-pretty">
+                  All owners and properties undergo Admin verification before public display. <strong>Always visit the property and verify all accommodation details before making any advance payment. Never transfer money to unknown individuals without proper verification.</strong>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="openReportModal(&#39;Fake Property&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md hover:bg-light-error-container">Report Fake Property</button>
+              <button type="button" onclick="openReportModal(&#39;Suspicious Owner&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md hover:bg-light-error-container">Report Suspicious Owner</button>
+              <button type="button" onclick="navigateTo(&#39;contact&#39;)" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Contact Support</button>
+              <button type="button" onclick="openSafetyGuidelinesModal()" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Safety Guidelines</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT US & CONTACT US -->
+      <section id="section-about-contact" class="py-12 lg:py-16 bg-light-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div id="section-about" class="flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary">Our Mission</span>
+            <h2 class="font-headline text-headline-md text-light-primary">About StayTrust India</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Built for students, working professionals, bachelors, and families across India, our marketplace eliminates fake listings and advance-payment scams. Browsing is 100% free with zero subscription fees for tenants. Every property owner is vetted and onboarded by our Admin team before any listing goes live.
+            </p>
+          </div>
+          <div id="section-contact" class="bg-light-surface-container-low border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-primary">Contact Admin Support</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Need help finding a verified stay or onboarding your property? Reach our verification desk directly.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://wa.me/919876543210?text=Hello%20StayTrust%20Admin%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md">chat</span>
+                WhatsApp Admin (+91 98765 43210)
+              </a>
+              <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md text-light-primary">mail</span>
+                support@staytrust.in
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: PROPERTY DETAILS INTERFACE (IN-SPA)               -->
+    <!-- ========================================================= -->
+    <main id="view-details" class="hidden flex-1 py-8 lg:py-12 bg-light-surface">
+      <div id="property-details-container" class="max-w-7xl mx-auto px-4 lg:px-6"></div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2B: ADD YOUR PROPERTY / OWNER ACCESS FLOW (IN-SPA)   -->
+    <!-- ========================================================= -->
+    <main id="view-owner-access" class="hidden flex-1 py-10 lg:py-14 bg-light-surface">
+      <div class="max-w-xl mx-auto px-4 lg:px-6 flex flex-col gap-6">
+        <button type="button" onclick="switchSpaView(&#39;public&#39;)" class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          Back to Marketplace
+        </button>
+
+        <!-- Step 1: Mobile Number Entry -->
+        <section id="owner-access-step1" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 lg:p-8 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <span class="self-start px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">No Public Registration • Admin Verified Only</span>
+            <h1 class="font-headline text-headline-md text-light-primary mt-1">List Your Property With Us</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Enter your registered mobile number to access your property management account.
+            </p>
+          </div>
+
+          <form onsubmit="checkOwnerMobile(event)" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Registered Mobile Number</span>
+              <div class="flex gap-2">
+                <input type="text" value="+91" readonly class="w-16 text-center px-2 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface">
+                <input id="owner-access-mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number" class="flex-1 px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary">
+              </div>
+            </label>
+            <button type="submit" class="w-full py-2.5 px-5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+              Continue
+            </button>
+          </form>
+
+          <!-- Demo Prototype Helper (Clearly Labeled) -->
+          <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Demo Prototype Test Numbers (Simulated Backend Check):</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="fillDemoMobile(&#39;9876543210&#39;)" class="px-2.5 py-1 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container font-mono text-body-sm">9876543210 (Verified &amp; Active)</button>
+              <button type="button" onclick="fillDemoMobile(&#39;9876500001&#39;)" class="px-2.5 py-1 rounded-DEFAULT bg-light-tertiary-container text-light-on-tertiary-container font-mono text-body-sm">9876500001 (Pending)</button>
+              <button type="button" onclick="fillDemoMobile(&#39;9876500002&#39;)" class="px-2.5 py-1 rounded-DEFAULT bg-light-error-container text-light-on-error-container font-mono text-body-sm">9876500002 (Expired)</button>
+              <button type="button" onclick="fillDemoMobile(&#39;9999999999&#39;)" class="px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface font-mono text-body-sm">9999999999 (Unregistered)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Conditional Verification Outcome (Cases A–E) -->
+        <section id="owner-access-status" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 lg:p-8 shadow-sm flex flex-col gap-4"></section>
+
+        <!-- Step 3: Secure Owner Login (Case F) -->
+        <section id="owner-access-login" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 lg:p-8 shadow-sm flex flex-col gap-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Verified &amp; Active Membership</span>
+            <h2 class="font-headline text-headline-md text-light-primary mt-2">Owner Login</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Sign in with your Admin-issued password to manage properties.</p>
+          </div>
+          <form onsubmit="submitOwnerLogin(event)" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Registered Mobile Number</span>
+              <input id="owner-login-mobile" type="tel" readonly class="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <input id="owner-login-password" type="password" required value="DemoOwner@123" class="w-full px-3.5 py-2.5 pr-12 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-md">
+                <button type="button" onclick="togglePasswordVisibility(&#39;owner-login-password&#39;)" aria-label="Show or hide password" class="absolute right-3 text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md">visibility</span>
+                </button>
+              </div>
+            </label>
+            <div class="flex items-center justify-between text-body-sm">
+              <button type="button" onclick="showToast(&#39;OTP password recovery sent to registered mobile (Demo).&#39;)" class="text-light-secondary font-label hover:underline">Forgot Password (OTP)?</button>
+              <button type="button" onclick="resetOwnerAccessFlow()" class="text-light-on-surface-variant hover:text-light-primary">Use another number</button>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+              Login to Property Management
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: OWNER PROPERTY MANAGEMENT (IN-SPA)                -->
+    <!-- ========================================================= -->
+    <main id="view-owner" class="hidden flex-1 py-8 lg:py-12 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-5">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-primary">Owner Property Management</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Membership: <strong class="text-light-secondary">Premium (6 Months)</strong> • Valid till 14 May 2027 • Verification: <strong class="text-light-secondary">Approved</strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="showToast(&#39;Change Password OTP verification dialog opened (Demo).&#39;)" class="px-3.5 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Change Password</button>
+            <button type="button" onclick="switchSpaView(&#39;public&#39;)" class="px-3.5 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Public Site</button>
+            <button type="button" onclick="logoutSession()" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Logout</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Add New Property Structured Form (Sections A–H) -->
+          <form onsubmit="handleOwnerAddProperty(event)" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-5">
+            <h2 class="font-title text-title-lg text-light-primary">Add New Property</h2>
+
+            <!-- Section A: Basic Information -->
+            <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+              <h3 class="font-label text-label-md text-light-secondary">Section A: Basic Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1 sm:col-span-2">
+                  <span class="font-label text-label-sm text-light-on-surface">Property Name</span>
+                  <input id="owner-prop-name" required type="text" placeholder="e.g., Ashirwad Boys PG" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Property Category</span>
+                  <select id="owner-prop-category" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                    <option>Boys PG</option><option>Girls PG</option><option>Boys Hostel</option><option>Girls Hostel</option>
+                    <option>Family Accommodation</option><option>Single Rooms</option><option>Shared Rooms</option>
+                    <option>1BHK Flats</option><option>2BHK Flats</option><option>3BHK Flats</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Accommodation For</span>
+                  <select id="owner-prop-for" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                    <option value="Male">Male</option><option value="Female">Female</option><option value="Family">Family</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1 sm:col-span-2">
+                  <span class="font-label text-label-sm text-light-on-surface">Property Description</span>
+                  <textarea id="owner-prop-desc" rows="2" placeholder="Describe rooms, neighbourhood, and key highlights..." class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <!-- Section B: Location Details -->
+            <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+              <h3 class="font-label text-label-md text-light-secondary">Section B: Location Details</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">State</span>
+                  <select id="owner-prop-state" required onchange="populateCitySelect(&#39;owner-prop-state&#39;, &#39;owner-prop-city&#39;)" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md"></select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">City</span>
+                  <select id="owner-prop-city" required class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md"></select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Area / Locality</span>
+                  <input id="owner-prop-area" type="text" placeholder="e.g., Civil Lines" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">PIN Code</span>
+                  <input id="owner-prop-pin" type="text" maxlength="6" placeholder="492001" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-mono text-body-md">
+                </label>
+                <label class="flex flex-col gap-1 sm:col-span-2">
+                  <span class="font-label text-label-sm text-light-on-surface">Complete Address &amp; Google Maps Link</span>
+                  <input id="owner-prop-address" type="text" placeholder="Plot/House No, Street, Landmark" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                </label>
+              </div>
+            </div>
+
+            <!-- Section C: Rental Details -->
+            <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+              <h3 class="font-label text-label-md text-light-secondary">Section C: Rental Details</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Monthly Rent (₹)</span>
+                  <input id="owner-prop-rent" required type="number" min="1000" value="8000" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Sharing</span>
+                  <select id="owner-prop-sharing" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                    <option>Single</option><option>Double</option><option>Triple</option><option>Entire Flat</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Furnished</span>
+                  <select id="owner-prop-furnished" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+                    <option>Furnished</option><option>Semi-Furnished</option><option>Unfurnished</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Section D, E, F, G: Images, Facilities, Rules & Terms -->
+            <div class="flex flex-col gap-3.5 pt-2 border-t border-light-outline-variant">
+              <h3 class="font-label text-label-md text-light-secondary">Section D–G: Facilities, Rules &amp; Terms</h3>
+              <div class="flex flex-wrap gap-3 text-body-sm">
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="Food Available" checked class="rounded-sm text-light-secondary"> Food Available</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="High-Speed Wi-Fi" checked class="rounded-sm text-light-secondary"> High-Speed Wi-Fi</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="Two-Wheeler Parking" checked class="rounded-sm text-light-secondary"> Two-Wheeler Parking</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="RO Drinking Water" checked class="rounded-sm text-light-secondary"> RO Drinking Water</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="24/7 Water Supply" checked class="rounded-sm text-light-secondary"> 24/7 Water Supply</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="Attached Bathroom" checked class="rounded-sm text-light-secondary"> Attached Bathroom</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="Laundry" class="rounded-sm text-light-secondary"> Laundry</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="AC" class="rounded-sm text-light-secondary"> AC</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="CCTV Security" class="rounded-sm text-light-secondary"> CCTV Security</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="owner-facility" value="Power Backup" class="rounded-sm text-light-secondary"> Power Backup</label>
+              </div>
+
+              <!-- Self / Custom Facility Input -->
+              <div class="flex flex-col gap-2 p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface">Add Self / Custom Facilities (for your Hostel, PG, Room or Flat)</span>
+                <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                  <input id="owner-custom-facility-input" type="text" placeholder="e.g., Study Lounge, Modular Kitchen, Gym, Balcony..." onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();addOwnerCustomFacility();}" class="flex-1 px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-body-sm">
+                  <button type="button" onclick="addOwnerCustomFacility()" class="px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm whitespace-nowrap hover:opacity-95">
+                    + Add Facility
+                  </button>
+                </div>
+                <div id="owner-custom-facilities-list" class="flex flex-wrap gap-2 empty:hidden pt-1"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Rules &amp; Regulations</span>
+                  <textarea id="owner-prop-rules" rows="2" placeholder="Entry timings, visitor policy..." class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface">Terms &amp; Conditions</span>
+                  <textarea id="owner-prop-terms" rows="2" placeholder="Notice period, house terms..." class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <!-- Section H: Submission -->
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-light-outline-variant">
+              <button type="button" onclick="saveOwnerDraft()" class="px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Save as Draft</button>
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                Submit for Admin Approval
+              </button>
+            </div>
+          </form>
+
+          <!-- Owner's My Properties List -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+            <h2 class="font-title text-title-lg text-light-primary">My Properties</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">All new uploads remain <strong>Pending Approval</strong> until Admin reviews and approves.</p>
+            <div id="owner-listings-list" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: PROTECTED ADMIN PORTAL (IN-SPA)                   -->
+    <!-- ========================================================= -->
+    <main id="view-admin" class="hidden flex-1 py-8 lg:py-12 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-5">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-primary">Admin Control Portal</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Manage Owners, Memberships, Verification, Property Approvals, Locations, Enquiries &amp; Settings.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="switchSpaView(&#39;public&#39;)" class="px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">Public Marketplace</button>
+            <button type="button" onclick="logoutSession()" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Logout</button>
+          </div>
+        </div>
+
+        <!-- Admin Section Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchAdminTab(&#39;approvals&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Property Approvals</button>
+          <button type="button" onclick="switchAdminTab(&#39;owners&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Owners &amp; Verification</button>
+          <button type="button" onclick="switchAdminTab(&#39;memberships&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Memberships &amp; Payments</button>
+          <button type="button" onclick="switchAdminTab(&#39;locations&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">States &amp; Cities</button>
+          <button type="button" onclick="switchAdminTab(&#39;reports&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Enquiries &amp; Reports</button>
+          <button type="button" onclick="switchAdminTab(&#39;settings&#39;)" class="admin-tab px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Website Settings</button>
+        </div>
+
+        <!-- Tab: Property Approvals -->
+        <section id="admin-tab-approvals" class="admin-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Property Approval Management</h2>
+          <div id="admin-approval-queue" class="flex flex-col gap-3"></div>
+        </section>
+
+        <!-- Tab: Owners & Verification -->
+        <section id="admin-tab-owners" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Owner &amp; Verification Management</h2>
+          <div id="admin-owners-list" class="flex flex-col gap-3"></div>
+        </section>
+
+        <!-- Tab: Memberships & Manual Payments -->
+        <section id="admin-tab-memberships" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Membership &amp; Manual Payment Records</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Payments are recorded manually by Admin. Expiry dates are calculated by calendar validity (Lifetime has no expiry).</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">
+            <div class="p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex justify-between items-center">
+              <div><strong class="text-light-primary block">Rajesh Verma (+91 9876543210)</strong><span>Premium (6 Months) • ₹599 • Receipt #REC-8841 • Exp: 14 May 2027</span></div>
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Active</span>
+            </div>
+            <div class="p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex justify-between items-center">
+              <div><strong class="text-light-primary block">Sunita Deshmukh (+91 9876500002)</strong><span>Standard (3 Months) • ₹299 • Receipt #REC-7102 • Exp: 01 Nov 2026</span></div>
+              <span class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Expired</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: States & Cities -->
+        <section id="admin-tab-locations" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Manage States &amp; Cities Database</h2>
+          <form onsubmit="handleAdminAddCity(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Select State / UT</span>
+              <select id="admin-state-select" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Add New City</span>
+              <input id="admin-new-city" required type="text" placeholder="e.g., Ambikapur" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+            </label>
+            <button type="submit" class="px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">Add City to State</button>
+          </form>
+        </section>
+
+        <!-- Tab: Enquiries & Reports -->
+        <section id="admin-tab-reports" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Customer Enquiries, Visit Requests &amp; Safety Reports</h2>
+          <div id="admin-reports-list" class="flex flex-col gap-3">
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex justify-between items-center text-body-sm">
+              <span><strong>Visit Request:</strong> Shanti Residency Boys PG (Raipur) — Requested for 08 Dec 2026</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Open</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Website Settings -->
+        <section id="admin-tab-settings" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-primary">Website Settings</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-body-md">
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Website Name</span><strong class="text-light-primary">StayTrust India</strong></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Admin WhatsApp Contact</span><strong class="font-mono text-light-primary">+91 98765 43210</strong></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Support Email</span><strong class="text-light-primary">support@staytrust.in</strong></div>
+            <div><button type="button" onclick="openBrandEditor()" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Edit Website Name</button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-light-primary text-light-on-primary py-12">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1">
+            <span id="footer-brand-name" class="font-headline text-title-lg text-light-on-primary">StayTrust India</span>
+            <span class="font-body text-body-sm text-light-on-primary-container">Your Next Home Starts With Trust. • Verified PG, Hostel, Room &amp; Flat Marketplace</span>
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 font-body text-body-sm text-light-on-primary-container">
+            <button type="button" onclick="navigateTo(&#39;about&#39;)" class="hover:text-light-on-primary">About Us</button>
+            <button type="button" onclick="navigateTo(&#39;contact&#39;)" class="hover:text-light-on-primary">Contact Us</button>
+            <button type="button" onclick="openSafetyGuidelinesModal()" class="hover:text-light-on-primary">Safety Guidelines</button>
+            <button type="button" onclick="openOwnerAccessScreen()" class="hover:text-light-on-primary">Owner Registration</button>
+            <button type="button" onclick="navigateTo(&#39;owners&#39;)" class="hover:text-light-on-primary">Membership Plans</button>
+            <button type="button" onclick="showToast(&#39;Privacy Policy &amp; Terms apply to verified listings.&#39;)" class="hover:text-light-on-primary">Privacy Policy</button>
+            <button type="button" onclick="showToast(&#39;Standard platform Terms &amp; Conditions.&#39;)" class="hover:text-light-on-primary">Terms &amp; Conditions</button>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-light-on-primary/15 flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-on-primary-container">
+          <span>© 2026 StayTrust India. All rights reserved.</span>
+          <span>Social: Instagram • LinkedIn • WhatsApp Support</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DIALOGS & MODALS                                          -->
+  <!-- ========================================================= -->
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="rounded-r-2xl bg-light-surface-container-lowest text-light-on-surface p-6 max-w-xs w-full min-h-[1024px] m-0 backdrop:bg-light-primary/40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between mb-6">
+      <h2 class="font-headline text-title-lg text-light-primary">Navigation</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-2">
+      <button type="button" onclick="navigateTo(&#39;home&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">Home</button>
+      <button type="button" onclick="navigateTo(&#39;explore&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">Explore Properties</button>
+      <button type="button" onclick="quickCategoryFilter(&#39;PG &amp; Hostels&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">PG &amp; Hostels</button>
+      <button type="button" onclick="quickCategoryFilter(&#39;Rooms&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">Rooms</button>
+      <button type="button" onclick="quickCategoryFilter(&#39;Flats&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">Flats</button>
+      <button type="button" onclick="navigateTo(&#39;about&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">About Us</button>
+      <button type="button" onclick="navigateTo(&#39;contact&#39;); document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg hover:bg-light-surface-container-low">Contact Us</button>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close(); openLoginModal()" class="text-left px-3 py-2.5 rounded-DEFAULT font-label text-label-lg text-light-primary bg-light-surface-container-low mt-2">Owner / Admin Login</button>
+    </nav>
+  </dialog>
+
+  <!-- Login Modal (Owner / Admin Demo Access - No Public Owner Registration) -->
+  <dialog id="login-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-6 max-w-md w-full backdrop:bg-light-primary/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 class="font-headline text-title-lg text-light-primary">Owner &amp; Admin Login</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Owner accounts are created by Admin after verification. No public signup.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).close()" aria-label="Close login modal" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div class="flex flex-col gap-3 mb-6">
+      <button type="button" onclick="loginAs(&#39;owner&#39;)" class="w-full p-3.5 rounded-xl border border-light-outline-variant hover:border-light-secondary text-left flex items-center justify-between">
+        <div>
+          <div class="font-title text-title-md text-light-primary">Demo Verified Owner</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant">Submit listings &amp; check verification status</div>
+        </div>
+        <span class="material-symbols-outlined text-light-secondary">arrow_forward</span>
+      </button>
+      <button type="button" onclick="loginAs(&#39;admin&#39;)" class="w-full p-3.5 rounded-xl border border-light-outline-variant hover:border-light-primary text-left flex items-center justify-between">
+        <div>
+          <div class="font-title text-title-md text-light-primary">Demo Admin Panel</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant">Approve properties, memberships &amp; State/City database</div>
+        </div>
+        <span class="material-symbols-outlined text-light-primary">arrow_forward</span>
+      </button>
+    </div>
+    <footer class="flex justify-end">
+      <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).close()" class="px-4 py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-md">Close</button>
+    </footer>
+  </dialog>
+
+  <!-- Brand Name Editor Modal -->
+  <dialog id="brand-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-6 max-w-sm w-full backdrop:bg-light-primary/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <h2 class="font-headline text-title-lg text-light-primary">Customize Website Name</h2>
+      <button type="button" onclick="document.getElementById(&#39;brand-modal&#39;).close()" aria-label="Close" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <form onsubmit="saveBrandName(event)" class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface">Website Brand Name</span>
+        <input id="brand-name-input" type="text" required value="StayTrust India" class="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+      </label>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById(&#39;brand-modal&#39;).close()" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Name</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Request Property Visit Modal -->
+  <dialog id="visit-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-6 max-w-md w-full backdrop:bg-light-primary/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 class="font-headline text-title-lg text-light-primary">Request Property Visit</h2>
+        <p id="visit-modal-prop-name" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;visit-modal&#39;).close()" aria-label="Close" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <form onsubmit="submitVisitRequest(event)" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Your Name</span>
+        <input required type="text" placeholder="Enter your full name" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Preferred Visit Date</span>
+        <input required type="date" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+      </label>
+      <div class="flex justify-end gap-2 mt-2">
+        <button type="button" onclick="document.getElementById(&#39;visit-modal&#39;).close()" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Schedule Visit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="spa-toast" role="status" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-full bg-light-primary text-light-on-primary shadow-lg font-label text-label-md flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-light-secondary-container">check_circle</span>
+    <span id="spa-toast-text">Action completed</span>
+  </div>
+
+  <!-- Report Fake Property / Suspicious Owner Modal -->
+  <dialog id="report-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-6 max-w-md w-full backdrop:bg-light-primary/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <h2 id="report-modal-title" class="font-headline text-title-lg text-light-error">Report Issue</h2>
+      <button type="button" onclick="document.getElementById(&#39;report-modal&#39;).close()" aria-label="Close" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <form onsubmit="submitReportForm(event)" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Property Name or ID</span>
+        <input required type="text" placeholder="e.g., ST-101" class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Details of Complaint</span>
+        <textarea required rows="3" placeholder="Describe the issue..." class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-body-md"></textarea>
+      </label>
+      <div class="flex justify-end gap-2 mt-2">
+        <button type="button" onclick="document.getElementById(&#39;report-modal&#39;).close()" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md">Submit Report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Safety Guidelines Modal -->
+  <dialog id="safety-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-6 max-w-md w-full backdrop:bg-light-primary/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <h2 class="font-headline text-title-lg text-light-primary">Tenant Safety Guidelines</h2>
+      <button type="button" onclick="document.getElementById(&#39;safety-modal&#39;).close()" aria-label="Close" class="p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant mb-5">
+      <li>1. Always visit the PG, hostel, room, or flat in person before paying any advance or token amount.</li>
+      <li>2. Verify that the listing displays an active Admin Verified badge and check the verification date.</li>
+      <li>3. Never transfer money to unknown UPI IDs without a signed rental agreement.</li>
+      <li>4. Report any mismatch in rent, facilities, or owner identity immediately.</li>
+    </ul>
+    <div class="flex justify-end">
+      <button type="button" onclick="document.getElementById(&#39;safety-modal&#39;).close()" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Got It</button>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="845182be45fa457e===../../images/prop_boys_pg_raipur.jpg|||596c205253184fc0===../../images/hero_female_stay.jpg|||2470bbd87bebfbd8===../../images/hero_male_stay.jpg|||39a64707b1713a54===../../images/prop_girls_hostel_pune.jpg|||8dc86f3baecd614d===../../images/hero_family_flat.jpg|||f68e022117daa0aa===../../images/prop_single_room_bengaluru.jpg|||a0bb0ea178ee207a===../../images/prop_shared_room_delhi.jpg|||f68e022117daa0aa===../../images/prop_single_room_bengaluru.jpg|||438a6f8a06cdd3e9===../../images/prop_family_2bhk_indore.jpg|||5a57b1e280506036===../../images/prop_3bhk_mumbai.jpg|||845182be45fa457e===../../images/prop_boys_pg_raipur.jpg|||2470bbd87bebfbd8===../../images/hero_male_stay.jpg|||39a64707b1713a54===../../images/prop_girls_hostel_pune.jpg|||596c205253184fc0===../../images/hero_female_stay.jpg|||438a6f8a06cdd3e9===../../images/prop_family_2bhk_indore.jpg|||8dc86f3baecd614d===../../images/hero_family_flat.jpg|||f68e022117daa0aa===../../images/prop_single_room_bengaluru.jpg|||2470bbd87bebfbd8===../../images/hero_male_stay.jpg|||5a57b1e280506036===../../images/prop_3bhk_mumbai.jpg|||8dc86f3baecd614d===../../images/hero_family_flat.jpg|||a0bb0ea178ee207a===../../images/prop_shared_room_delhi.jpg|||39a64707b1713a54===../../images/prop_girls_hostel_pune.jpg|||f68e022117daa0aa===../../images/prop_single_room_bengaluru.jpg|||a0bb0ea178ee207a===../../images/prop_shared_room_delhi.jpg|||2470bbd87bebfbd8===../../images/hero_male_stay.jpg|||39a64707b1713a54===../../images/prop_girls_hostel_pune.jpg|||845182be45fa457e===../../images/prop_boys_pg_raipur.jpg|||596c205253184fc0===../../images/hero_female_stay.jpg|||5a57b1e280506036===../../images/prop_3bhk_mumbai.jpg|||438a6f8a06cdd3e9===../../images/prop_family_2bhk_indore.jpg|||8dc86f3baecd614d===../../images/hero_family_flat.jpg|||845182be45fa457e===../../images/prop_boys_pg_raipur.jpg">
+    // Complete dynamically managed Indian States & Union Territories database (28 States + 8 UTs)
+    const locationDB = {
+      "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati"],
+      "Arunachal Pradesh": ["Itanagar", "Naharlagun"],
+      "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat"],
+      "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur"],
+      "Chhattisgarh": ["Raipur", "Bhilai", "Durg", "Bilaspur", "Korba", "Rajnandgaon", "Jagdalpur"],
+      "Goa": ["Panaji", "Margao", "Vasco da Gama"],
+      "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar"],
+      "Haryana": ["Gurugram", "Faridabad", "Panipat", "Karnal", "Ambala"],
+      "Himachal Pradesh": ["Shimla", "Dharamshala", "Solan"],
+      "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"],
+      "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi"],
+      "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"],
+      "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Rewa"],
+      "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Chhatrapati Sambhajinagar"],
+      "Manipur": ["Imphal"],
+      "Meghalaya": ["Shillong"],
+      "Mizoram": ["Aizawl"],
+      "Nagaland": ["Kohima", "Dimapur"],
+      "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Puri"],
+      "Punjab": ["Chandigarh", "Ludhiana", "Amritsar", "Jalandhar", "Mohali"],
+      "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer"],
+      "Sikkim": ["Gangtok"],
+      "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli"],
+      "Telangana": ["Hyderabad", "Warangal", "Nizamabad"],
+      "Tripura": ["Agartala"],
+      "Uttar Pradesh": ["Lucknow", "Noida", "Ghaziabad", "Kanpur", "Varanasi", "Prayagraj", "Agra"],
+      "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani"],
+      "West Bengal": ["Kolkata", "Siliguri", "Durgapur", "Howrah"],
+      "Andaman and Nicobar Islands": ["Port Blair"],
+      "Chandigarh": ["Chandigarh"],
+      "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Silvassa"],
+      "Delhi": ["New Delhi", "North Campus", "South Delhi", "Dwarka", "Laxmi Nagar"],
+      "Jammu and Kashmir": ["Srinagar", "Jammu"],
+      "Ladakh": ["Leh"],
+      "Lakshadweep": ["Kavaratti"],
+      "Puducherry": ["Puducherry"]
+    };
+
+    const categoriesData = [
+      { name: "Boys PG", img: "https://lh3.googleusercontent.com/aida/ALJJyrBvbFdEFK40gozjSH9ZJKfd16NsPzbiNBczczpjrjTTQlPz1CTsiq_aPdMldwhL6VWygjrBKdSZeIGHv2g7aGtphwCl3q2SAzFwJMDcf-kIeNXfTG6Ik-zrbCZ3okEqtxsQEaDE6XBGOyFVi6F2HEOdT16gTyvuyxeboraV_tpM6cBEASb46CSGDNNG7atz_wn0J2Qox0Bz_J4K7IW42FIdAfhi-ypRP2Ui2H-vxrcz1J1rQVuaLmPDPn9f8Q" },
+      { name: "Girls PG", img: "https://lh3.googleusercontent.com/aida/ALJJyrDad1j8xFqAg7srXljZw1p7-t1ykQr8DfsXTN9qXgmexEFTyKhuMngh28QteuwZ8QPUQn-k55rZmZCQE71uWPuF5N2x8nfJOS_WD6x7b677G2KNUXYwh7mDdhfUKcoyhMUbXoJEpRv5QnSlToovhRN0Rqd7pSKwmpWhkiriSLfTnpc1tjKXoC8x0X_CBkyqhED_S7ZhuWBvjCE3MoV8piy5qqaIEMHQm7Ubv_TaHg4eJZ0v0_Gi7-AtfA" },
+      { name: "Boys Hostel", img: "https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1" },
+      { name: "Girls Hostel", img: "https://lh3.googleusercontent.com/aida/ALJJyrA9gvCttPONjEDM-sgUKgIUi7lbvuKolvFBpQ7urMbFWzKsMCLJ6Ua_HKjtDzCD7nwBucEWYWoanMr6dncrHjgFJYKe1S3VBCGlYOwyzjm8g7d1MpLUbEostIk5LdOspazw4LWj0T747JvpHxgN9ftVaxd0hzyTrtvIcYZ7VH8x56C7hQszXprGnxq8Mq68ATud8c-QE69LHRwa4JxSAlxuvEE9iLaQk-5keOJ_5ihFoOxlzXt1sgGQrjKAsd2Oaw" },
+      { name: "Family Accommodation", img: "https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg" },
+      { name: "Single Rooms", img: "https://lh3.googleusercontent.com/aida/ALJJyrCOqeY5m_QlYcL2kJnqMBc5wLW5p56JcK2R4I1UQkmoZv6W7cmAmY8EwaBVOt99agX2N6DQWODQXc3mBW-dtEt_DheFqYtmvlVIgb1dkm62guujiohFps0CrbtZXBezjSq7_A12EPNqcaCBTHMJcRwY0Perk2gV3sGGWRggqLntxhoYctjdPGJCPhHjxlx1KTvf0_ups59Ps1LmRONX6bwAo8zApCwUz1EIr5nQgR36lVllhkYoicKLt9Mj1xfoUYvA3Hs" },
+      { name: "Shared Rooms", img: "https://lh3.googleusercontent.com/aida/ALJJyrCPTKmAjpWzJpeuer-PT3SP7ikp18dbm7yL62e9IUF3UFbe2H5Fx1KUhckdW1BmOC1dq_knLGvFyG8u1WiwnmFhmz-ckXq5yV6PpHZUEiAd4LZgdQTn-TBMfSVJG2Hk5KrXJkia_pGLyn_xKkYOKNqdl-VCeNYHkV_8RFtN9Ms9mNEvqdz3uYYeKwypuq1T0g0AFL8_cwiQ5t_IvTDM7K1NArwR2iZd4DmotVvy5-OHdxI6qQFcXzvwWWfwmvIh" },
+      { name: "1BHK Flats", img: "https://lh3.googleusercontent.com/aida/ALJJyrCOqeY5m_QlYcL2kJnqMBc5wLW5p56JcK2R4I1UQkmoZv6W7cmAmY8EwaBVOt99agX2N6DQWODQXc3mBW-dtEt_DheFqYtmvlVIgb1dkm62guujiohFps0CrbtZXBezjSq7_A12EPNqcaCBTHMJcRwY0Perk2gV3sGGWRggqLntxhoYctjdPGJCPhHjxlx1KTvf0_ups59Ps1LmRONX6bwAo8zApCwUz1EIr5nQgR36lVllhkYoicKLt9Mj1xfoUYvA3Hs" },
+      { name: "2BHK Flats", img: "https://lh3.googleusercontent.com/aida/ALJJyrCqMPg7u7kaIfcLmA_Xkzfr68GBUVnHeukfDE0ulZMYnkciivlU2xfSNMFE-qkoc4cCpYTihZ2t1Eh3itqnmvuoDbxcHMWwtMQmi3BxZbNtQN4P09aBWDDsZKZGvCRpD1-wIB9Hkwv0vyDi7ul05dWH9OjXErFxNZB2m9ew12nIWN3gOjbpQIp0wg8mOmdCaL9UTE-hrvDi6Ve5ydrMwoCz4psGZOuMxyVJ0eWCZETqaa42vks7Z3oTADGKsYFjLVc" },
+      { name: "3BHK Flats", img: "https://lh3.googleusercontent.com/aida/ALJJyrA_aQer-9PsV9THqw62B6bNp7KHWV6gVKoq_G1ld-cxz-6h9tgvHtGQDjFJ_56lRC15h9RkXB6NjctAKMQ-GLo4Ahq_pC16eao1RirbexBE2HvdkWoBag0AzT6bvL5dkUMTwD8oT73iS0OQFDv_OzXv5UrCap6UjKnlzqDVMS0oB4pGyy9Oj3ijuUNWQfXmhdSi071h2t0zhcTr0veO6XvuXMjpNgOPi9b8quWfynGBUd6gc8lOCaVBzQ" }
+    ];
+
+    // Sample verified listings (clearly marked as Demo Data)
+    const properties = [
+      {
+        id: "ST-101",
+        name: "Shanti Residency Boys PG",
+        category: "Boys PG",
+        forType: "Male",
+        state: "Chhattisgarh",
+        city: "Raipur",
+        area: "Civil Lines",
+        address: "Plot 14, Near Magneto Mall Road, Civil Lines",
+        pin: "492001",
+        rent: 7500,
+        deposit: 0,
+        maintenance: 500,
+        electricity: "As per sub-meter (₹8/unit)",
+        water: "Included",
+        availableRooms: 4,
+        sharing: "Double",
+        furnished: "Furnished",
+        food: true,
+        parking: true,
+        verified: true,
+        verifiedDate: "14 Nov 2026",
+        available: true,
+        addedOrder: 6,
+        updatedOrder: 5,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrBvbFdEFK40gozjSH9ZJKfd16NsPzbiNBczczpjrjTTQlPz1CTsiq_aPdMldwhL6VWygjrBKdSZeIGHv2g7aGtphwCl3q2SAzFwJMDcf-kIeNXfTG6Ik-zrbCZ3okEqtxsQEaDE6XBGOyFVi6F2HEOdT16gTyvuyxeboraV_tpM6cBEASb46CSGDNNG7atz_wn0J2Qox0Bz_J4K7IW42FIdAfhi-ypRP2Ui2H-vxrcz1J1rQVuaLmPDPn9f8Q", "https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1"],
+        facilities: ["3 Times Home-Style Food", "High-Speed Wi-Fi", "Two-Wheeler Parking", "Washing Machine", "Attached Bathroom", "24/7 Water Supply", "CCTV Security"],
+        rules: {
+          entryExit: "Main gate closes at 10:30 PM (late entry with prior notice)",
+          visitors: "Visitors allowed in common lounge 10 AM – 7 PM",
+          food: "Vegetarian & Eggetarian mess available",
+          smoking: "Strictly non-smoking & alcohol-free premises",
+          guests: "No overnight guests without Warden approval",
+          other: "1 month prior notice before vacating"
+        },
+        terms: "Rent due by 5th of every month. Zero security charge."
+      },
+      {
+        id: "ST-102",
+        name: "Aaravya Girls Hostel",
+        category: "Girls Hostel",
+        forType: "Female",
+        state: "Maharashtra",
+        city: "Pune",
+        area: "Kothrud",
+        address: "Lane 3, Paud Road, Near MIT College, Kothrud",
+        pin: "411038",
+        rent: 9200,
+        deposit: 0,
+        maintenance: 0,
+        electricity: "Included up to 60 units/bed",
+        water: "Included (24x7 RO + Solar Hot Water)",
+        availableRooms: 6,
+        sharing: "Double",
+        furnished: "Furnished",
+        food: true,
+        parking: true,
+        verified: true,
+        verifiedDate: "22 Nov 2026",
+        available: true,
+        addedOrder: 5,
+        updatedOrder: 6,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrA9gvCttPONjEDM-sgUKgIUi7lbvuKolvFBpQ7urMbFWzKsMCLJ6Ua_HKjtDzCD7nwBucEWYWoanMr6dncrHjgFJYKe1S3VBCGlYOwyzjm8g7d1MpLUbEostIk5LdOspazw4LWj0T747JvpHxgN9ftVaxd0hzyTrtvIcYZ7VH8x56C7hQszXprGnxq8Mq68ATud8c-QE69LHRwa4JxSAlxuvEE9iLaQk-5keOJ_5ihFoOxlzXt1sgGQrjKAsd2Oaw", "https://lh3.googleusercontent.com/aida/ALJJyrDad1j8xFqAg7srXljZw1p7-t1ykQr8DfsXTN9qXgmexEFTyKhuMngh28QteuwZ8QPUQn-k55rZmZCQE71uWPuF5N2x8nfJOS_WD6x7b677G2KNUXYwh7mDdhfUKcoyhMUbXoJEpRv5QnSlToovhRN0Rqd7pSKwmpWhkiriSLfTnpc1tjKXoC8x0X_CBkyqhED_S7ZhuWBvjCE3MoV8piy5qqaIEMHQm7Ubv_TaHg4eJZ0v0_Gi7-AtfA"],
+        facilities: ["Nutritious Meals", "Biometric Entry", "Wi-Fi", "Laundry", "Study Lounge", "Two-Wheeler Parking", "RO Drinking Water"],
+        rules: {
+          entryExit: "10:00 PM curfew for students",
+          visitors: "Female family visitors allowed with ID register",
+          food: "Pure Veg kitchen",
+          smoking: "Zero tolerance for smoking/alcohol",
+          guests: "Mothers/sisters allowed with prior warden permission",
+          other: "Quiet study hours after 11:00 PM"
+        },
+        terms: "Minimum 3-month stay lock-in. Rent payable via bank transfer to verified owner account."
+      },
+      {
+        id: "ST-103",
+        name: "Narmada 2BHK Flat",
+        category: "2BHK Flats",
+        forType: "Family",
+        state: "Madhya Pradesh",
+        city: "Indore",
+        area: "Vijay Nagar",
+        address: "Flat 402, Narmada Enclave, Scheme 54, Vijay Nagar",
+        pin: "452010",
+        rent: 18500,
+        deposit: 0,
+        maintenance: 1500,
+        electricity: "Direct MPWZ bill",
+        water: "Included in society maintenance",
+        availableRooms: 1,
+        sharing: "Entire Flat",
+        furnished: "Semi-Furnished",
+        food: false,
+        parking: true,
+        verified: true,
+        verifiedDate: "28 Nov 2026",
+        available: true,
+        addedOrder: 4,
+        updatedOrder: 4,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrCqMPg7u7kaIfcLmA_Xkzfr68GBUVnHeukfDE0ulZMYnkciivlU2xfSNMFE-qkoc4cCpYTihZ2t1Eh3itqnmvuoDbxcHMWwtMQmi3BxZbNtQN4P09aBWDDsZKZGvCRpD1-wIB9Hkwv0vyDi7ul05dWH9OjXErFxNZB2m9ew12nIWN3gOjbpQIp0wg8mOmdCaL9UTE-hrvDi6Ve5ydrMwoCz4psGZOuMxyVJ0eWCZETqaa42vks7Z3oTADGKsYFjLVc", "https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg"],
+        facilities: ["Covered Car Parking", "Modular Kitchen", "2 Attached Bathrooms", "Lift & Power Backup", "Gated Security", "24/7 Water Supply"],
+        rules: {
+          entryExit: "No restrictions (24/7 gated security)",
+          visitors: "Society guest entry via MyGate",
+          food: "No restrictions",
+          smoking: "Permitted inside balcony only",
+          guests: "Family & friends welcome",
+          other: "11-month registered rent agreement mandatory"
+        },
+        terms: "Zero security charge. Society rules apply for moving furniture."
+      },
+      {
+        id: "ST-104",
+        name: "Koramangala Single Room",
+        category: "Single Rooms",
+        forType: "Male",
+        state: "Karnataka",
+        city: "Bengaluru",
+        area: "Koramangala 4th Block",
+        address: "18th Main Road, Near BDA Complex, Koramangala",
+        pin: "560034",
+        rent: 13500,
+        deposit: 0,
+        maintenance: 800,
+        electricity: "BESCOM meter reading",
+        water: "Included",
+        availableRooms: 2,
+        sharing: "Single",
+        furnished: "Furnished",
+        food: false,
+        parking: true,
+        verified: true,
+        verifiedDate: "01 Dec 2026",
+        available: true,
+        addedOrder: 3,
+        updatedOrder: 3,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrCOqeY5m_QlYcL2kJnqMBc5wLW5p56JcK2R4I1UQkmoZv6W7cmAmY8EwaBVOt99agX2N6DQWODQXc3mBW-dtEt_DheFqYtmvlVIgb1dkm62guujiohFps0CrbtZXBezjSq7_A12EPNqcaCBTHMJcRwY0Perk2gV3sGGWRggqLntxhoYctjdPGJCPhHjxlx1KTvf0_ups59Ps1LmRONX6bwAo8zApCwUz1EIr5nQgR36lVllhkYoicKLt9Mj1xfoUYvA3Hs", "https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1"],
+        facilities: ["High-Speed Fiber Wi-Fi", "Attached Bathroom", "AC", "Work Desk & Chair", "Two-Wheeler Parking", "Housekeeping"],
+        rules: {
+          entryExit: "24/7 independent access",
+          visitors: "Daytime visitors allowed",
+          food: "Self-cooking / tiffin allowed",
+          smoking: "Non-smoking room",
+          guests: "Overnight guest ₹300/night with ID",
+          other: "1 month notice period"
+        },
+        terms: "Zero brokerage. Direct agreement with verified property owner."
+      },
+      {
+        id: "ST-105",
+        name: "SeaBreeze 3BHK Flat",
+        category: "3BHK Flats",
+        forType: "Family",
+        state: "Maharashtra",
+        city: "Mumbai",
+        area: "Powai",
+        address: "Tower B-904, Lakeview Gardens, Powai",
+        pin: "400076",
+        rent: 42000,
+        deposit: 0,
+        maintenance: 3500,
+        electricity: "Adani Electricity actuals",
+        water: "Included",
+        availableRooms: 1,
+        sharing: "Entire Flat",
+        furnished: "Furnished",
+        food: false,
+        parking: true,
+        verified: true,
+        verifiedDate: "03 Dec 2026",
+        available: true,
+        addedOrder: 2,
+        updatedOrder: 2,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrA_aQer-9PsV9THqw62B6bNp7KHWV6gVKoq_G1ld-cxz-6h9tgvHtGQDjFJ_56lRC15h9RkXB6NjctAKMQ-GLo4Ahq_pC16eao1RirbexBE2HvdkWoBag0AzT6bvL5dkUMTwD8oT73iS0OQFDv_OzXv5UrCap6UjKnlzqDVMS0oB4pGyy9Oj3ijuUNWQfXmhdSi071h2t0zhcTr0veO6XvuXMjpNgOPi9b8quWfynGBUd6gc8lOCaVBzQ", "https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg"],
+        facilities: ["Covered Car Parking", "AC in All Rooms", "Modular Kitchen", "24/7 Security", "Children's Play Area", "Power Backup"],
+        rules: {
+          entryExit: "24/7 society access",
+          visitors: "Registered at main gate",
+          food: "No restrictions",
+          smoking: "Non-smoking preferred",
+          guests: "No restrictions",
+          other: "Police verification & Leave and License agreement required"
+        },
+        terms: "11-month agreement with 5% annual escalation if renewed."
+      },
+      {
+        id: "ST-106",
+        name: "North Campus Shared Room",
+        category: "Shared Rooms",
+        forType: "Female",
+        state: "Delhi",
+        city: "North Campus",
+        area: "Vijay Nagar",
+        address: "House 27, Double Storey, Vijay Nagar, North Campus",
+        pin: "110009",
+        rent: 6800,
+        deposit: 0,
+        maintenance: 0,
+        electricity: "Shared equally per room",
+        water: "Included",
+        availableRooms: 3,
+        sharing: "Triple",
+        furnished: "Furnished",
+        food: true,
+        parking: false,
+        verified: true,
+        verifiedDate: "04 Dec 2026",
+        available: true,
+        addedOrder: 1,
+        updatedOrder: 1,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrCPTKmAjpWzJpeuer-PT3SP7ikp18dbm7yL62e9IUF3UFbe2H5Fx1KUhckdW1BmOC1dq_knLGvFyG8u1WiwnmFhmz-ckXq5yV6PpHZUEiAd4LZgdQTn-TBMfSVJG2Hk5KrXJkia_pGLyn_xKkYOKNqdl-VCeNYHkV_8RFtN9Ms9mNEvqdz3uYYeKwypuq1T0g0AFL8_cwiQ5t_IvTDM7K1NArwR2iZd4DmotVvy5-OHdxI6qQFcXzvwWWfwmvIh", "https://lh3.googleusercontent.com/aida/ALJJyrA9gvCttPONjEDM-sgUKgIUi7lbvuKolvFBpQ7urMbFWzKsMCLJ6Ua_HKjtDzCD7nwBucEWYWoanMr6dncrHjgFJYKe1S3VBCGlYOwyzjm8g7d1MpLUbEostIk5LdOspazw4LWj0T747JvpHxgN9ftVaxd0hzyTrtvIcYZ7VH8x56C7hQszXprGnxq8Mq68ATud8c-QE69LHRwa4JxSAlxuvEE9iLaQk-5keOJ_5ihFoOxlzXt1sgGQrjKAsd2Oaw"],
+        facilities: ["4 Meals Included", "Wi-Fi", "AC", "RO Water", "Laundry", "5 Min Walk to Metro"],
+        rules: {
+          entryExit: "10:30 PM gate closing",
+          visitors: "Parents allowed in reception",
+          food: "Veg & Non-Veg options",
+          smoking: "Strictly prohibited",
+          guests: "Female relatives with prior notice",
+          other: "Student ID copy required at move-in"
+        },
+        terms: "No hidden charges & zero security charge. 30 days notice."
+      }
+    ];
+
+    // Ensure every State/UT and every City in locationDB has verified Rooms, Hostels, and Flats
+    (function populateAllStatesAndCitiesListings() {
+      properties.forEach(p => { p.featured = true; });
+      const metroCities = new Set(["Mumbai", "Bengaluru", "New Delhi", "North Campus", "South Delhi", "Gurugram", "Noida", "Pune", "Hyderabad", "Chennai", "Kolkata", "Ahmedabad"]);
+      const localities = ["Civil Lines", "Station Road", "Sector 4", "University Enclave", "MG Road", "Model Town", "Shastri Nagar", "Gandhi Chowk"];
+      let seq = 107;
+      let orderCounter = 0;
+
+      Object.entries(locationDB).forEach(([state, cities]) => {
+        cities.forEach((city, idx) => {
+          const isMetro = metroCities.has(city);
+          const loc = localities[(seq + idx) % localities.length];
+          const hasCat = (catList) => properties.some(p => p.state === state && p.city === city && catList.includes(p.category));
+
+          if (!hasCat(["Single Rooms", "Shared Rooms"])) {
+            const isSingle = idx % 2 === 0;
+            const forType = idx % 3 === 0 ? "Female" : "Male";
+            const rent = isMetro ? (isSingle ? 11500 : 7200) : (isSingle ? 6500 : 4500);
+            properties.push({
+              id: `ST-${seq++}`,
+              name: `${city} ${isSingle ? "Executive Single Room" : "Student Shared Room"}`,
+              category: isSingle ? "Single Rooms" : "Shared Rooms",
+              forType, state, city, area: loc,
+              address: `House ${(seq % 48) + 10}, ${loc}, ${city}`,
+              pin: String(400001 + (seq * 17) % 490000),
+              rent, deposit: 0, maintenance: 400,
+              electricity: "As per sub-meter", water: "Included",
+              availableRooms: (idx % 4) + 1,
+              sharing: isSingle ? "Single" : "Double",
+              furnished: "Furnished", food: !isSingle, parking: true,
+              verified: true, verifiedDate: "05 Dec 2026", available: true, featured: false,
+              addedOrder: --orderCounter, updatedOrder: orderCounter,
+              images: [isSingle ? "https://lh3.googleusercontent.com/aida/ALJJyrCOqeY5m_QlYcL2kJnqMBc5wLW5p56JcK2R4I1UQkmoZv6W7cmAmY8EwaBVOt99agX2N6DQWODQXc3mBW-dtEt_DheFqYtmvlVIgb1dkm62guujiohFps0CrbtZXBezjSq7_A12EPNqcaCBTHMJcRwY0Perk2gV3sGGWRggqLntxhoYctjdPGJCPhHjxlx1KTvf0_ups59Ps1LmRONX6bwAo8zApCwUz1EIr5nQgR36lVllhkYoicKLt9Mj1xfoUYvA3Hs" : "https://lh3.googleusercontent.com/aida/ALJJyrCPTKmAjpWzJpeuer-PT3SP7ikp18dbm7yL62e9IUF3UFbe2H5Fx1KUhckdW1BmOC1dq_knLGvFyG8u1WiwnmFhmz-ckXq5yV6PpHZUEiAd4LZgdQTn-TBMfSVJG2Hk5KrXJkia_pGLyn_xKkYOKNqdl-VCeNYHkV_8RFtN9Ms9mNEvqdz3uYYeKwypuq1T0g0AFL8_cwiQ5t_IvTDM7K1NArwR2iZd4DmotVvy5-OHdxI6qQFcXzvwWWfwmvIh", "https://lh3.googleusercontent.com/aida/ALJJyrBPQOAjCEq39oJpVFgd6OQuCGmArBvrnJTIRksIkGqeman3y3UWVfIZ3wj3aBDCVXJ6NhOUCG5ERmQwJvvSNQwrOOLJiJD-7_RL4dI80lcnzMx55svNbrbON8YAQQTnwBAA4ShRrK0qMAFcFHZDKi9CubzVbLp7o9-wOvsJO8E-tAsZ4xlFsKyOfp72UR9L_BpTXjhf4GzZtz0aSHFEoTWCZnYIP0sdcuEd1V2xAM05DC1_-1J1"],
+              facilities: ["High-Speed Wi-Fi", "Attached Bathroom", "Two-Wheeler Parking", "RO Drinking Water", "24/7 Water Supply"],
+              rules: { entryExit: "24/7 independent access", visitors: "Daytime visitors allowed", food: "Tiffin / self-cooking allowed", smoking: "Strictly non-smoking", guests: "Prior owner intimation required", other: "1 month notice period" },
+              terms: "Zero brokerage & zero security charge. Direct agreement with Admin-verified owner."
+            });
+          }
+
+          if (!hasCat(["Boys Hostel", "Girls Hostel"])) {
+            const isGirls = idx % 2 === 1;
+            const rent = isMetro ? 9500 : 6200;
+            properties.push({
+              id: `ST-${seq++}`,
+              name: `${city} ${isGirls ? "Saraswati Girls Hostel" : "Vidya Boys Hostel"}`,
+              category: isGirls ? "Girls Hostel" : "Boys Hostel",
+              forType: isGirls ? "Female" : "Male",
+              state, city, area: `${loc} Campus`,
+              address: `Plot ${(seq % 35) + 5}, Near College Road, ${loc}, ${city}`,
+              pin: String(400001 + (seq * 23) % 490000),
+              rent, deposit: 0, maintenance: 0,
+              electricity: "Included up to 50 units", water: "Included (24x7 RO)",
+              availableRooms: (idx % 5) + 2,
+              sharing: "Double", furnished: "Furnished", food: true, parking: true,
+              verified: true, verifiedDate: "05 Dec 2026", available: true, featured: false,
+              addedOrder: --orderCounter, updatedOrder: orderCounter,
+              images: [isGirls ? "https://lh3.googleusercontent.com/aida/ALJJyrA9gvCttPONjEDM-sgUKgIUi7lbvuKolvFBpQ7urMbFWzKsMCLJ6Ua_HKjtDzCD7nwBucEWYWoanMr6dncrHjgFJYKe1S3VBCGlYOwyzjm8g7d1MpLUbEostIk5LdOspazw4LWj0T747JvpHxgN9ftVaxd0hzyTrtvIcYZ7VH8x56C7hQszXprGnxq8Mq68ATud8c-QE69LHRwa4JxSAlxuvEE9iLaQk-5keOJ_5ihFoOxlzXt1sgGQrjKAsd2Oaw" : "https://lh3.googleusercontent.com/aida/ALJJyrBvbFdEFK40gozjSH9ZJKfd16NsPzbiNBczczpjrjTTQlPz1CTsiq_aPdMldwhL6VWygjrBKdSZeIGHv2g7aGtphwCl3q2SAzFwJMDcf-kIeNXfTG6Ik-zrbCZ3okEqtxsQEaDE6XBGOyFVi6F2HEOdT16gTyvuyxeboraV_tpM6cBEASb46CSGDNNG7atz_wn0J2Qox0Bz_J4K7IW42FIdAfhi-ypRP2Ui2H-vxrcz1J1rQVuaLmPDPn9f8Q", "https://lh3.googleusercontent.com/aida/ALJJyrDad1j8xFqAg7srXljZw1p7-t1ykQr8DfsXTN9qXgmexEFTyKhuMngh28QteuwZ8QPUQn-k55rZmZCQE71uWPuF5N2x8nfJOS_WD6x7b677G2KNUXYwh7mDdhfUKcoyhMUbXoJEpRv5QnSlToovhRN0Rqd7pSKwmpWhkiriSLfTnpc1tjKXoC8x0X_CBkyqhED_S7ZhuWBvjCE3MoV8piy5qqaIEMHQm7Ubv_TaHg4eJZ0v0_Gi7-AtfA"],
+              facilities: ["3 Times Home-Style Meals", "Biometric Security", "Wi-Fi", "Study Lounge", "Laundry", "CCTV"],
+              rules: { entryExit: "10:00 PM curfew", visitors: "Parents allowed in reception", food: "Pure Veg & hygienic mess", smoking: "Zero tolerance", guests: "Prior warden approval required", other: "Student / Working ID required" },
+              terms: "No security charge. Monthly rent due by 5th."
+            });
+          }
+
+          if (!hasCat(["1BHK Flats", "2BHK Flats", "3BHK Flats"])) {
+            const flatTypes = ["1BHK Flats", "2BHK Flats", "3BHK Flats"];
+            const flatCat = flatTypes[idx % flatTypes.length];
+            const baseRent = flatCat === "1BHK Flats" ? (isMetro ? 16000 : 9500) : flatCat === "2BHK Flats" ? (isMetro ? 24000 : 14500) : (isMetro ? 36000 : 21000);
+            properties.push({
+              id: `ST-${seq++}`,
+              name: `${city} ${flatCat.replace(" Flats", "")} Residency Flat`,
+              category: flatCat,
+              forType: "Family",
+              state, city, area: loc,
+              address: `Flat ${(idx + 1) * 102}, Greenview Enclave, ${loc}, ${city}`,
+              pin: String(400001 + (seq * 31) % 490000),
+              rent: baseRent, deposit: 0, maintenance: 1200,
+              electricity: "Direct state board meter", water: "Included in maintenance",
+              availableRooms: 1, sharing: "Entire Flat", furnished: "Semi-Furnished", food: false, parking: true,
+              verified: true, verifiedDate: "05 Dec 2026", available: true, featured: false,
+              addedOrder: --orderCounter, updatedOrder: orderCounter,
+              images: [flatCat === "3BHK Flats" ? "https://lh3.googleusercontent.com/aida/ALJJyrA_aQer-9PsV9THqw62B6bNp7KHWV6gVKoq_G1ld-cxz-6h9tgvHtGQDjFJ_56lRC15h9RkXB6NjctAKMQ-GLo4Ahq_pC16eao1RirbexBE2HvdkWoBag0AzT6bvL5dkUMTwD8oT73iS0OQFDv_OzXv5UrCap6UjKnlzqDVMS0oB4pGyy9Oj3ijuUNWQfXmhdSi071h2t0zhcTr0veO6XvuXMjpNgOPi9b8quWfynGBUd6gc8lOCaVBzQ" : "https://lh3.googleusercontent.com/aida/ALJJyrCqMPg7u7kaIfcLmA_Xkzfr68GBUVnHeukfDE0ulZMYnkciivlU2xfSNMFE-qkoc4cCpYTihZ2t1Eh3itqnmvuoDbxcHMWwtMQmi3BxZbNtQN4P09aBWDDsZKZGvCRpD1-wIB9Hkwv0vyDi7ul05dWH9OjXErFxNZB2m9ew12nIWN3gOjbpQIp0wg8mOmdCaL9UTE-hrvDi6Ve5ydrMwoCz4psGZOuMxyVJ0eWCZETqaa42vks7Z3oTADGKsYFjLVc", "https://lh3.googleusercontent.com/aida/ALJJyrDvDxJeMPvm1cMYzsPwXytUOkoWgEALQV6ePs750wfBgTdqPs6jgxHUO6JIJpyAe06yvBcRWXNk9uxNuSrl-Y-4FS9_hl36IuMDR68SIWornbDWCfuOAEM0sgd3IQZZ_O742mV4Fyaul-sKPeBYQxug25p9O1yaYYC6Nwp3RbOx_xmzAES9QhOeV_5HWtsxKXg6DQnemJlbRQjHmV7dJg5irCJC-PVIKBlmyPTbA34d1M6IqL5EhqpzKg"],
+              facilities: ["Covered Parking", "Modular Kitchen", "Gated Security", "Lift & Power Backup", "24/7 Water Supply"],
+              rules: { entryExit: "24/7 gated society access", visitors: "Society gate verification", food: "No restrictions", smoking: "Balcony only", guests: "Family & friends welcome", other: "11-month rent agreement" },
+              terms: "Zero security charge. Direct owner agreement."
+            });
+          }
+        });
+      });
+    })();
+
+    let favourites = new Set();
+    let currentSessionRole = null;
+    let activeLocState = "Chhattisgarh";
+
+    function showToast(msg) {
+      const toast = document.getElementById("spa-toast");
+      document.getElementById("spa-toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    function populateAllStateDropdowns() {
+      const states = Object.keys(locationDB).sort();
+      ["hero-state", "owner-prop-state", "admin-state-select"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const currentVal = el.value;
+        const hasAllOption = (id === "hero-state");
+        el.innerHTML = hasAllOption ? '<option value="">All States &amp; UTs</option>' : "";
+        states.forEach(st => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          el.appendChild(opt);
+        });
+        if (currentVal && states.includes(currentVal)) {
+          el.value = currentVal;
+        } else if (id === "owner-prop-state" || id === "admin-state-select") {
+          el.value = "Chhattisgarh";
+        }
+      });
+      populateCitySelect("owner-prop-state", "owner-prop-city");
+    }
+
+    function populateCitySelect(stateSelectId, citySelectId) {
+      const stateVal = document.getElementById(stateSelectId).value;
+      const cityEl = document.getElementById(citySelectId);
+      if (!cityEl) return;
+      const isFilter = (citySelectId === "hero-city");
+      cityEl.innerHTML = isFilter ? '<option value="">All Cities</option>' : "";
+      if (stateVal && locationDB[stateVal]) {
+        locationDB[stateVal].forEach(city => {
+          const opt = document.createElement("option");
+          opt.value = city;
+          opt.textContent = city;
+          cityEl.appendChild(opt);
+        });
+      }
+    }
+
+    let activeFilters = {
+      forType: "",
+      state: "",
+      city: "",
+      category: "",
+      minRent: 0,
+      maxRent: Infinity,
+      verifiedOnly: true,
+      availableOnly: true
+    };
+
+    function filterByStateAndCity(stateName, cityName) {
+      activeFilters.state = stateName;
+      activeFilters.city = cityName;
+      applyFilters();
+      navigateTo("explore");
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("category-cards-grid");
+      grid.innerHTML = categoriesData.map(cat => `
+        <article class="group bg-light-surface border border-light-outline-variant rounded-2xl overflow-hidden flex flex-col justify-between hover:border-light-secondary hover:shadow-sm transition-all duration-state-change">
+          <div class="h-28 overflow-hidden bg-light-surface-container">
+            <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </div>
+          <div class="p-3.5 flex flex-col gap-2.5 flex-1 justify-between">
+            <h3 class="font-title text-title-md text-light-primary">${cat.name}</h3>
+            <button type="button" onclick="filterByCategory('${cat.name}')" class="w-full py-1.5 px-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+              Explore
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterByCategory(categoryName) {
+      activeFilters.category = categoryName;
+      applyFilters();
+      navigateTo("explore");
+    }
+
+    function quickCategoryFilter(group) {
+      resetAllFilters(false);
+      activeFilters.category = group;
+      applyFilters();
+      navigateTo("explore");
+    }
+
+    function selectAccommodationFor(forType) {
+      activeFilters.forType = forType;
+      const heroForEl = document.getElementById("hero-for");
+      if (heroForEl) heroForEl.value = forType;
+      applyFilters();
+      navigateTo("explore");
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      activeFilters.forType = document.getElementById("hero-for")?.value || "";
+      activeFilters.state = document.getElementById("hero-state")?.value || "";
+      activeFilters.city = document.getElementById("hero-city")?.value || "";
+      activeFilters.category = document.getElementById("hero-category")?.value || "";
+      activeFilters.minRent = Number(document.getElementById("hero-min-rent")?.value) || 0;
+      activeFilters.maxRent = Number(document.getElementById("hero-max-rent")?.value) || Infinity;
+      applyFilters();
+      navigateTo("explore");
+    }
+
+    function resetAllFilters(shouldApply = true) {
+      activeFilters = {
+        forType: "",
+        state: "",
+        city: "",
+        category: "",
+        minRent: 0,
+        maxRent: Infinity,
+        verifiedOnly: true,
+        availableOnly: true
+      };
+      ["hero-for", "hero-state", "hero-city", "hero-category", "hero-min-rent", "hero-max-rent"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      populateCitySelect("hero-state", "hero-city");
+      if (shouldApply) applyFilters();
+    }
+
+    function matchesCategoryFilter(propCat, filterCat) {
+      if (!filterCat) return true;
+      if (filterCat === "PG & Hostels") return ["Boys PG", "Girls PG", "Boys Hostel", "Girls Hostel"].includes(propCat);
+      if (filterCat === "Rooms") return ["Single Rooms", "Shared Rooms"].includes(propCat);
+      if (filterCat === "Flats") return ["1BHK Flats", "2BHK Flats", "3BHK Flats"].includes(propCat);
+      if (filterCat === "Family Accommodation") return ["Family Accommodation", "1BHK Flats", "2BHK Flats", "3BHK Flats"].includes(propCat);
+      return propCat === filterCat;
+    }
+
+    function applyFilters() {
+      const fFor = activeFilters.forType;
+      const fState = activeFilters.state;
+      const fCity = activeFilters.city;
+      const fCat = activeFilters.category;
+      const fVerified = activeFilters.verifiedOnly;
+      const fAvailable = activeFilters.availableOnly;
+      const fMinRent = activeFilters.minRent;
+      const fMaxRent = activeFilters.maxRent;
+      const sortBy = document.getElementById("filter-sort")?.value || "newest";
+
+      const hasActiveFilter = Boolean(fFor || fState || fCity || fCat || fMinRent > 0 || fMaxRent < Infinity);
+
+      let list = properties.filter(p => {
+        if (!p.verified && fVerified) return false;
+        if (!p.available && fAvailable) return false;
+        if (!hasActiveFilter && !p.featured) return false;
+        if (fFor && p.forType !== fFor) return false;
+        if (fState && p.state !== fState) return false;
+        if (fCity && p.city !== fCity) return false;
+        if (!matchesCategoryFilter(p.category, fCat)) return false;
+        if (p.rent < fMinRent) return false;
+        if (p.rent > fMaxRent) return false;
+        return true;
+      });
+
+      if (sortBy === "rent_asc") list.sort((a, b) => a.rent - b.rent);
+      else if (sortBy === "rent_desc") list.sort((a, b) => b.rent - a.rent);
+      else if (sortBy === "updated") list.sort((a, b) => b.updatedOrder - a.updatedOrder);
+      else list.sort((a, b) => b.addedOrder - a.addedOrder);
+
+      renderPropertyGrid(list, hasActiveFilter);
+    }
+
+    function renderPropertyGrid(list, hasActiveFilter = false) {
+      const grid = document.getElementById("property-grid");
+      const summary = document.getElementById("results-summary-text");
+      const totalVerifiedCount = properties.filter(p => p.verified && p.available).length;
+      if (!hasActiveFilter) {
+        summary.textContent = `Showing ${list.length} featured verified properties (${totalVerifiedCount} verified Rooms, Hostels & Flats across all 36 States & UTs — search any State or City above to explore).`;
+      } else {
+        summary.textContent = `Showing ${list.length} verified, active ${list.length === 1 ? 'property' : 'properties'} matching your criteria.`;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant">search_off</span>
+            <h3 class="font-headline text-title-lg text-light-primary">No matching verified properties</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Try clearing some filters or selecting another city.</p>
+            <button type="button" onclick="resetAllFilters()" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const displayList = list.slice(0, 24);
+      grid.innerHTML = displayList.map(p => {
+        const isFav = favourites.has(p.id);
+        return `
+          <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-light-secondary transition-all duration-state-change flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-light-surface-container overflow-hidden">
+                <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                  Verified
+                </span>
+                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                  <button type="button" onclick="toggleFavourite('${p.id}')" aria-label="Save ${p.name} to favourites" class="w-8 h-8 rounded-full bg-light-surface-container-lowest/95 text-light-primary flex items-center justify-center shadow-sm hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' ${isFav ? 1 : 0};">${isFav ? 'favorite' : 'favorite_border'}</span>
+                  </button>
+                  <button type="button" onclick="shareProperty('${p.name}')" aria-label="Share ${p.name}" class="w-8 h-8 rounded-full bg-light-surface-container-lowest/95 text-light-primary flex items-center justify-center shadow-sm hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-title-md">share</span>
+                  </button>
+                </div>
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-light-primary/90 text-light-on-primary font-headline text-title-md tabular-nums shadow-sm">
+                  ₹${p.rent.toLocaleString('en-IN')}/mo
+                </span>
+              </div>
+              <div class="p-4 flex flex-col gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-primary leading-snug">${p.name}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">${p.area}, ${p.city}, ${p.state}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">${p.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">For ${p.forType}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${p.available ? 'Available' : 'Occupied'}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-4 py-3 border-t border-light-outline-variant bg-light-surface/60 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Verified ${p.verifiedDate}</span>
+              <button type="button" onclick="openPropertyDetails('${p.id}')" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                View Details
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleFavourite(propId) {
+      if (favourites.has(propId)) {
+        favourites.delete(propId);
+        showToast("Removed from saved properties.");
+      } else {
+        favourites.add(propId);
+        showToast("Saved to your favourites.");
+      }
+      document.getElementById("fav-count-badge").textContent = favourites.size;
+      applyFilters();
+    }
+
+    function toggleFavouritesView() {
+      if (favourites.size === 0) {
+        showToast("No saved properties yet. Tap the heart icon on any property card.");
+        return;
+      }
+      const savedList = properties.filter(p => favourites.has(p.id));
+      renderPropertyGrid(savedList, true);
+      navigateTo("explore");
+      showToast(`Showing ${savedList.length} saved propert${savedList.length === 1 ? 'y' : 'ies'}.`);
+    }
+
+    function shareProperty(name) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      showToast(`Share link copied for "${name}".`);
+    }
+
+    function openPropertyDetails(propId) {
+      const p = properties.find(item => item.id === propId);
+      if (!p) return;
+      const waMsg = encodeURIComponent(`Hello, I found your verified property "${p.name}" (${p.city}, ${p.state}) on StayTrust India and would like to schedule a visit.`);
+      const container = document.getElementById("property-details-container");
+      container.innerHTML = `
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button type="button" onclick="switchSpaView('public')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md">arrow_back</span>
+              Back to Explore Properties
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">verified</span>
+                Admin Verified • ${p.verifiedDate}
+              </span>
+              <button type="button" onclick="openReportModal('${p.name}')" class="px-3 py-1 rounded-full border border-light-outline-variant text-light-error font-label text-label-sm hover:bg-light-error-container">Report Issue</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-8 h-72 md:h-96 rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover">
+            </div>
+            <div class="md:col-span-4 h-72 md:h-96 rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="${p.images[1] || p.images[0]}" alt="${p.name} interior" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-6">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-primary">${p.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-primary">For ${p.forType}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container font-label text-label-sm text-light-on-secondary-container">${p.available ? 'Available Now' : 'Currently Occupied'}</span>
+                </div>
+                <h1 class="font-headline text-headline-lg text-light-primary">${p.name}</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant">${p.address}, ${p.area}, ${p.city}, ${p.state} — <span class="font-mono">${p.pin}</span></p>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-title-lg text-light-primary">Rent &amp; Charges Breakdown</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-body-md">
+                  <div class="p-3.5 rounded-xl bg-light-surface-container-low"><span class="font-label text-label-sm text-light-on-surface-variant block">Monthly Rent</span><strong class="text-light-primary tabular-nums">₹${p.rent.toLocaleString('en-IN')}</strong></div>
+                  <div class="p-3.5 rounded-xl bg-light-surface-container-low"><span class="font-label text-label-sm text-light-on-surface-variant block">Security Charge</span><strong class="text-light-secondary">None (₹0)</strong></div>
+                  <div class="p-3.5 rounded-xl bg-light-surface-container-low"><span class="font-label text-label-sm text-light-on-surface-variant block">Available Units</span><strong class="text-light-primary tabular-nums">${p.availableRooms} (${p.sharing})</strong></div>
+                </div>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-3">
+                <h2 class="font-headline text-title-lg text-light-primary">Facilities &amp; Amenities</h2>
+                <div class="flex flex-wrap gap-2">
+                  ${p.facilities.map(f => `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-body-md text-light-secondary">check_circle</span>${f}</span>`).join("")}
+                </div>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-3">
+                <h2 class="font-headline text-title-lg text-light-primary">Rules, Regulations &amp; Terms</h2>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+                  <div><dt class="font-label text-light-primary">Entry &amp; Exit Timings</dt><dd class="text-light-on-surface-variant">${p.rules.entryExit}</dd></div>
+                  <div><dt class="font-label text-light-primary">Visitor Policy</dt><dd class="text-light-on-surface-variant">${p.rules.visitors}</dd></div>
+                  <div><dt class="font-label text-light-primary">Food Rules</dt><dd class="text-light-on-surface-variant">${p.rules.food}</dd></div>
+                  <div><dt class="font-label text-light-primary">Smoking / Alcohol</dt><dd class="text-light-on-surface-variant">${p.rules.smoking}</dd></div>
+                  <div><dt class="font-label text-light-primary">Guest Policy</dt><dd class="text-light-on-surface-variant">${p.rules.guests}</dd></div>
+                  <div><dt class="font-label text-light-primary">Notice Period</dt><dd class="text-light-on-surface-variant">${p.rules.other}</dd></div>
+                </dl>
+                <p class="pt-3 border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant"><strong>Terms:</strong> ${p.terms}</p>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col gap-4 sticky top-24 shadow-sm">
+              <div class="flex items-baseline justify-between">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">₹${p.rent.toLocaleString('en-IN')}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">per month</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Direct owner enquiry • Zero brokerage • Physically/remotely verified by StayTrust Admin.</p>
+              <a href="https://wa.me/919876543210?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg text-center flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-title-md">chat</span>
+                WhatsApp Property Owner
+              </a>
+              <button type="button" onclick="openVisitModal('${p.name}')" class="w-full py-3 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-title-md">calendar_month</span>
+                Request Property Visit
+              </button>
+              <a href="tel:+919876543210" class="w-full py-2.5 px-4 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md text-center flex items-center justify-center gap-2 hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md">call</span>
+                Call Verified Owner
+              </a>
+              <div class="p-3.5 rounded-xl bg-light-tertiary-container text-light-on-tertiary-container text-body-sm">
+                <strong>Safety Reminder:</strong> Always visit the property in person before paying any advance or token amount.
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+      switchSpaView("details");
+    }
+
+    function openVisitModal(propName) {
+      document.getElementById("visit-modal-prop-name").textContent = propName;
+      document.getElementById("visit-modal").showModal();
+    }
+
+    function submitVisitRequest(e) {
+      e.preventDefault();
+      document.getElementById("visit-modal").close();
+      showToast("Visit request sent! The verified owner will confirm shortly.");
+    }
+
+    function switchSpaView(viewName) {
+      ["public", "details", "owner-access", "owner", "admin"].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add("hidden");
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateTo(sectionKey) {
+      switchSpaView("public");
+      const sectionMap = {
+        home: "section-home",
+        explore: "section-explore",
+        owners: "section-owners",
+        about: "section-about",
+        contact: "section-contact"
+      };
+      const targetEl = document.getElementById(sectionMap[sectionKey]);
+      if (targetEl) {
+        setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById("login-modal").showModal();
+    }
+
+    function loginAs(role) {
+      currentSessionRole = role;
+      const modal = document.getElementById("login-modal");
+      if (modal && modal.open) modal.close();
+      const banner = document.getElementById("role-session-banner");
+      const text = document.getElementById("role-session-text");
+      const dashBtn = document.getElementById("role-dashboard-btn");
+      banner.classList.remove("hidden");
+      if (role === "owner") {
+        text.textContent = "Signed in as Verified Owner (Rajesh Verma • Premium Plan)";
+        dashBtn.textContent = "Owner Property Panel";
+        renderOwnerListings();
+        switchSpaView("owner");
+      } else {
+        text.textContent = "Signed in as Platform Admin (Full Control)";
+        dashBtn.textContent = "Admin Control Portal";
+        renderAdminApprovals();
+        renderAdminOwners();
+        switchSpaView("admin");
+      }
+    }
+
+    function openRoleDashboard() {
+      if (currentSessionRole === "owner") switchSpaView("owner");
+      else if (currentSessionRole === "admin") switchSpaView("admin");
+    }
+
+    function logoutSession() {
+      currentSessionRole = null;
+      document.getElementById("role-session-banner").classList.add("hidden");
+      switchSpaView("public");
+      showToast("Signed out safely.");
+    }
+
+    let ownerCustomFacilities = [];
+
+    function addOwnerCustomFacility() {
+      const input = document.getElementById("owner-custom-facility-input");
+      const val = input ? input.value.trim() : "";
+      if (!val) return;
+      if (!ownerCustomFacilities.includes(val)) {
+        ownerCustomFacilities.push(val);
+        renderOwnerCustomFacilities();
+      }
+      input.value = "";
+      input.focus();
+    }
+
+    function removeOwnerCustomFacility(idx) {
+      ownerCustomFacilities.splice(idx, 1);
+      renderOwnerCustomFacilities();
+    }
+
+    function renderOwnerCustomFacilities() {
+      const container = document.getElementById("owner-custom-facilities-list");
+      if (!container) return;
+      container.innerHTML = ownerCustomFacilities.map((fac, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm">check_circle</span>
+          <span>${fac}</span>
+          <button type="button" onclick="removeOwnerCustomFacility(${idx})" aria-label="Remove ${fac}" class="hover:text-light-error ml-0.5">
+            <span class="material-symbols-outlined text-body-sm">close</span>
+          </button>
+        </span>
+      `).join("");
+    }
+
+    function handleOwnerAddProperty(e) {
+      e.preventDefault();
+      const checkedFacilities = Array.from(document.querySelectorAll('input[name="owner-facility"]:checked')).map(el => el.value);
+      const pendingCustom = document.getElementById("owner-custom-facility-input")?.value.trim();
+      if (pendingCustom && !ownerCustomFacilities.includes(pendingCustom)) {
+        ownerCustomFacilities.push(pendingCustom);
+      }
+      const combinedFacilities = Array.from(new Set([...checkedFacilities, ...ownerCustomFacilities]));
+      const rulesText = document.getElementById("owner-prop-rules")?.value.trim();
+      const termsText = document.getElementById("owner-prop-terms")?.value.trim();
+
+      const newProp = {
+        id: "ST-" + Math.floor(200 + Math.random() * 800),
+        name: document.getElementById("owner-prop-name").value,
+        category: document.getElementById("owner-prop-category").value,
+        forType: document.getElementById("owner-prop-for").value,
+        state: document.getElementById("owner-prop-state").value,
+        city: document.getElementById("owner-prop-city").value,
+        area: document.getElementById("owner-prop-area").value || "Central Area",
+        address: document.getElementById("owner-prop-address").value || "Verified Address",
+        pin: document.getElementById("owner-prop-pin").value || "492001",
+        rent: Number(document.getElementById("owner-prop-rent").value),
+        deposit: 0,
+        maintenance: 0,
+        electricity: "As per meter",
+        water: "Included",
+        availableRooms: 2,
+        sharing: document.getElementById("owner-prop-sharing").value,
+        furnished: document.getElementById("owner-prop-furnished").value,
+        food: combinedFacilities.some(f => f.toLowerCase().includes("food")),
+        parking: combinedFacilities.some(f => f.toLowerCase().includes("parking")),
+        verified: false,
+        verifiedDate: "Pending Admin Approval",
+        available: true,
+        addedOrder: properties.length + 1,
+        updatedOrder: properties.length + 1,
+        images: ["https://lh3.googleusercontent.com/aida/ALJJyrBvbFdEFK40gozjSH9ZJKfd16NsPzbiNBczczpjrjTTQlPz1CTsiq_aPdMldwhL6VWygjrBKdSZeIGHv2g7aGtphwCl3q2SAzFwJMDcf-kIeNXfTG6Ik-zrbCZ3okEqtxsQEaDE6XBGOyFVi6F2HEOdT16gTyvuyxeboraV_tpM6cBEASb46CSGDNNG7atz_wn0J2Qox0Bz_J4K7IW42FIdAfhi-ypRP2Ui2H-vxrcz1J1rQVuaLmPDPn9f8Q"],
+        facilities: combinedFacilities.length ? combinedFacilities : ["24/7 Water Supply"],
+        rules: { entryExit: rulesText || "10:30 PM", visitors: "Allowed in reception", food: "Home-style", smoking: "Prohibited", guests: "With prior notice", other: "1 month notice" },
+        terms: termsText || "Zero security charge. Pending Admin inspection & approval."
+      };
+      properties.unshift(newProp);
+      ownerCustomFacilities = [];
+      renderOwnerCustomFacilities();
+      renderOwnerListings();
+      renderAdminApprovals();
+      e.target.reset();
+      showToast("Property & facilities submitted! Status: Pending Admin Approval.");
+    }
+
+    function renderOwnerListings() {
+      const container = document.getElementById("owner-listings-list");
+      const ownerProps = properties.slice(0, 4);
+      container.innerHTML = ownerProps.map(p => `
+        <div class="p-3.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+          <div>
+            <div class="font-title text-title-md text-light-primary">${p.name}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">${p.city}, ${p.state} • ₹${p.rent.toLocaleString('en-IN')}/mo</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full font-label text-label-sm ${p.verified ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-tertiary-container text-light-on-tertiary-container'}">
+            ${p.verified ? 'Approved' : 'Pending Approval'}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminApprovals() {
+      const container = document.getElementById("admin-approval-queue");
+      const queue = properties.filter(p => !p.verified).concat(properties.slice(0, 3));
+      container.innerHTML = queue.map(p => `
+        <div class="p-4 rounded-xl border border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-title text-title-md text-light-primary">${p.name} <span class="font-mono text-body-sm text-light-on-surface-variant">(${p.id})</span></div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">${p.category} • ${p.city}, ${p.state} • ₹${p.rent.toLocaleString('en-IN')}/mo</div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${p.verified
+              ? `<span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Live &amp; Approved</span>`
+              : `<button type="button" onclick="approveProperty('${p.id}')" class="px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Approve Listing</button>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function approveProperty(propId) {
+      const p = properties.find(item => item.id === propId);
+      if (p) {
+        p.verified = true;
+        p.verifiedDate = "06 Dec 2026";
+        renderAdminApprovals();
+        applyFilters();
+        showToast(`Property "${p.name}" approved and published live!`);
+      }
+    }
+
+    function handleAdminAddCity(e) {
+      e.preventDefault();
+      const state = document.getElementById("admin-state-select").value;
+      const newCity = document.getElementById("admin-new-city").value.trim();
+      if (state && newCity && locationDB[state]) {
+        if (!locationDB[state].includes(newCity)) {
+          locationDB[state].push(newCity);
+          populateCitySelect("hero-state", "hero-city");
+          document.getElementById("admin-new-city").value = "";
+          showToast(`Added "${newCity}" to ${state}.`);
+        }
+      }
+    }
+
+    function openBrandEditor() {
+      document.getElementById("brand-modal").showModal();
+    }
+
+    function saveBrandName(e) {
+      e.preventDefault();
+      const val = document.getElementById("brand-name-input").value.trim();
+      if (val) {
+        document.getElementById("brand-name-display").textContent = val;
+        document.getElementById("footer-brand-name").textContent = val;
+        document.getElementById("brand-modal").close();
+        showToast(`Website name updated to "${val}".`);
+      }
+    }
+
+    const demoOwnerRecords = {
+      "9876543210": { name: "Rajesh Verma", verification: "approved", membership: "active" },
+      "9876500001": { name: "Amitabh Singh", verification: "pending", membership: "none" },
+      "9876500002": { name: "Sunita Deshmukh", verification: "approved", membership: "expired" },
+      "9876500003": { name: "Karan Mehta", verification: "rejected", membership: "none" },
+      "9876500004": { name: "Priya Nair", verification: "approved", membership: "inactive" }
+    };
+
+    function openOwnerAccessScreen() {
+      resetOwnerAccessFlow();
+      switchSpaView("owner-access");
+    }
+
+    function resetOwnerAccessFlow() {
+      document.getElementById("owner-access-step1").classList.remove("hidden");
+      document.getElementById("owner-access-status").classList.add("hidden");
+      document.getElementById("owner-access-login").classList.add("hidden");
+    }
+
+    function fillDemoMobile(num) {
+      document.getElementById("owner-access-mobile").value = num;
+    }
+
+    function checkOwnerMobile(e) {
+      e.preventDefault();
+      const mobile = document.getElementById("owner-access-mobile").value.trim();
+      const rec = demoOwnerRecords[mobile];
+      const step1 = document.getElementById("owner-access-step1");
+      const statusBox = document.getElementById("owner-access-status");
+      const loginBox = document.getElementById("owner-access-login");
+      step1.classList.add("hidden");
+      statusBox.classList.add("hidden");
+      loginBox.classList.add("hidden");
+
+      const waRegisterMsg = encodeURIComponent(`Hello StayTrust India Admin, I want to register as a property owner. My mobile number is +91 ${mobile}.`);
+
+      if (!rec) {
+        statusBox.innerHTML = `
+          <span class="self-start px-3 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Not Registered</span>
+          <h2 class="font-headline text-title-lg text-light-primary">You are not registered as a verified property owner. Please contact Admin to complete verification and activate your membership.</h2>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://wa.me/919876543210?text=${waRegisterMsg}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">Contact Admin on WhatsApp</a>
+            <button type="button" onclick="resetOwnerAccessFlow()" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">Try Another Number</button>
+          </div>
+        `;
+        statusBox.classList.remove("hidden");
+      } else if (rec.verification === "pending") {
+        statusBox.innerHTML = `
+          <span class="self-start px-3 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Verification Pending</span>
+          <h2 class="font-headline text-title-lg text-light-primary">Your verification is currently pending. You will get access once Admin completes verification and activates your membership.</h2>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://wa.me/919876543210?text=${waRegisterMsg}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Contact Admin</a>
+            <button type="button" onclick="resetOwnerAccessFlow()" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">Back</button>
+          </div>
+        `;
+        statusBox.classList.remove("hidden");
+      } else if (rec.verification === "rejected") {
+        statusBox.innerHTML = `
+          <h2 class="font-headline text-title-lg text-light-error">Your owner verification was not approved. Please contact Admin for further assistance.</h2>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://wa.me/919876543210?text=${waRegisterMsg}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Contact Admin</a>
+            <button type="button" onclick="resetOwnerAccessFlow()" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">Back</button>
+          </div>
+        `;
+        statusBox.classList.remove("hidden");
+      } else if (rec.membership === "expired") {
+        statusBox.innerHTML = `
+          <h2 class="font-headline text-title-lg text-light-error">Your membership has expired. Please renew your membership to continue managing your properties.</h2>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://wa.me/919876543210?text=${encodeURIComponent('Hello Admin, I want to renew my expired owner membership.')}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">Renew Membership</a>
+            <button type="button" onclick="navigateTo('owners')" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">View Plans</button>
+          </div>
+        `;
+        statusBox.classList.remove("hidden");
+      } else if (rec.membership !== "active") {
+        statusBox.innerHTML = `
+          <h2 class="font-headline text-title-lg text-light-primary">Your membership is not active.</h2>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="navigateTo('owners')" class="px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Membership Plans</button>
+            <a href="https://wa.me/919876543210?text=${waRegisterMsg}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md">Contact Admin</a>
+          </div>
+        `;
+        statusBox.classList.remove("hidden");
+      } else {
+        document.getElementById("owner-login-mobile").value = "+91 " + mobile;
+        loginBox.classList.remove("hidden");
+      }
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const el = document.getElementById(inputId);
+      el.type = el.type === "password" ? "text" : "password";
+    }
+
+    function submitOwnerLogin(e) {
+      e.preventDefault();
+      loginAs("owner");
+      showToast("Authenticated! Welcome to Owner Property Management.");
+    }
+
+    function saveOwnerDraft() {
+      showToast("Property saved as Draft in My Properties.");
+    }
+
+    function switchAdminTab(tabKey) {
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`admin-tab-${tabKey}`).classList.remove("hidden");
+      if (tabKey === "owners") renderAdminOwners();
+    }
+
+    function renderAdminOwners() {
+      const container = document.getElementById("admin-owners-list");
+      container.innerHTML = Object.entries(demoOwnerRecords).map(([mob, o]) => `
+        <div class="p-3.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3 text-body-sm">
+          <div>
+            <strong class="text-light-primary font-title text-title-md">${o.name}</strong>
+            <div class="text-light-on-surface-variant font-mono">+91 ${mob} • Verification: ${o.verification.toUpperCase()} • Membership: ${o.membership.toUpperCase()}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full font-label text-label-sm ${o.verification === 'approved' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-tertiary-container text-light-on-tertiary-container'}">
+            ${o.verification === 'approved' ? 'Verified' : o.verification}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function openReportModal(type) {
+      document.getElementById("report-modal-title").textContent = `Report ${type}`;
+      document.getElementById("report-modal").showModal();
+    }
+
+    function submitReportForm(e) {
+      e.preventDefault();
+      document.getElementById("report-modal").close();
+      showToast("Report submitted to Admin Safety Desk for immediate review.");
+    }
+
+    function openSafetyGuidelinesModal() {
+      document.getElementById("safety-modal").showModal();
+    }
+
+    // Initialize SPA on load
+    populateAllStateDropdowns();
+    renderCategories();
+    applyFilters();
+  </script>
+
+
+</body></html>
